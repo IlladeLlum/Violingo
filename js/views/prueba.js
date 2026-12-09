@@ -55,7 +55,11 @@ export function vistaPrueba(ctx) {
     return `${cabecera({ titulo: 'Prueba real' })}
       <section class="tarjeta"><b>La prueba real ya está en marcha en este dispositivo.</b>
       <p class="pequeno">Dispositivo ${app.estado.dispositivo === 'docente' ? 'del docente' : 'del alumno'} · desde el ${fechaCorta(app.estado.prueba?.inicio || ctx.hoy)}.</p>
-      <a class="boton boton--bloque" href="${app.estado.dispositivo === 'docente' ? '#/docente/grupo' : '#/alumno/inicio'}">Volver</a></section>`;
+      <a class="boton boton--bloque" href="${app.estado.dispositivo === 'docente' ? '#/docente/grupo' : '#/alumno/inicio'}">Volver</a></section>
+      <section class="tarjeta pila"><span class="etiqueta">Terminar la prueba</span>
+        <p class="pequeno">Al salir se borra lo registrado en este dispositivo y vuelve la demostración. Antes, descarga una copia de seguridad.</p>
+        <div class="botones botones--apilar"><button type="button" class="boton boton--secundario" data-accion="exportar-copia">Descargar una copia de seguridad</button>
+          <button type="button" class="boton boton--secundario" data-accion="prueba-salir">Salir de la prueba real</button></div></section>`;
   }
   const b = borradorPrueba(app);
   const cursos = Object.values(app.cursos);

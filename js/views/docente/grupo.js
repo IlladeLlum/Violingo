@@ -108,6 +108,7 @@ function tarjetaResumenes(ctx) {
       ${alumnos.map((a) => `<tr><th scope="row"><a href="#/docente/alumno/${esc(a.codigo)}">${esc(a.codigo)}</a></th><td>${a.ultimoResumen ? `trabajo hasta el ${fechaCorta(a.ultimoResumen)}` : '<span class="tenue">ninguno</span>'}</td>
         <td><a href="#/docente/respuesta/${esc(a.codigo)}">Preparar la respuesta</a></td></tr>`).join('')}
     </tbody></table></div>` : ''}
+    ${real ? '<div class="botones-linea"><button type="button" class="boton boton--claro boton--mini" data-accion="prueba-salir">Salir de la prueba real</button><span class="pequeno tenue">Borra lo registrado en este dispositivo; antes, descarga la copia.</span></div>' : ''}
   </section>`;
 }
 
