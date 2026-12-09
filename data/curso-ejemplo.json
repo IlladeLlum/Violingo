@@ -1,0 +1,1186 @@
+{
+  "formato": "violingo-curso",
+  "version": 1,
+  "id": "ejemplo-2ep",
+  "nombre": "Curso de ejemplo · Violín · 2.º de EP",
+  "publico": true,
+  "ficticio": true,
+  "nota": "Curso ficticio para la demostración. No reproduce ninguna programación didáctica real.",
+  "identificacion": {
+    "ensenanza": "EP",
+    "curso": 2,
+    "instrumento": "Violín",
+    "anyoAcademico": "2026-2027",
+    "docente": "Docente de ejemplo"
+  },
+  "franjaEdad": "14+",
+  "calendario": {
+    "diaClase": "lunes",
+    "trimestres": [
+      {
+        "id": "T1",
+        "nombre": "1.er trimestre",
+        "titulo": "El Barroco",
+        "inicio": "2026-09-14",
+        "semanas": 12,
+        "semanaControl": 11,
+        "semanaAudicion": 12
+      },
+      {
+        "id": "T2",
+        "nombre": "2.º trimestre",
+        "titulo": "El Clasicismo",
+        "inicio": "2027-01-11",
+        "semanas": 11,
+        "semanaControl": 10,
+        "semanaAudicion": 11
+      },
+      {
+        "id": "T3",
+        "nombre": "3.er trimestre",
+        "titulo": "El Romanticismo",
+        "inicio": "2027-04-05",
+        "semanas": 10,
+        "semanaControl": 9,
+        "semanaAudicion": 10
+      }
+    ]
+  },
+  "rubrica": {
+    "niveles": [
+      {
+        "valor": 4,
+        "nombre": "Excelente",
+        "nota": "10-9"
+      },
+      {
+        "valor": 3,
+        "nombre": "Notable",
+        "nota": "8-7"
+      },
+      {
+        "valor": 2,
+        "nombre": "Básico",
+        "nota": "6-5"
+      },
+      {
+        "valor": 1,
+        "nombre": "No logrado",
+        "nota": "4-1"
+      }
+    ],
+    "bloques": [
+      {
+        "id": "B1",
+        "nombre": "Postura y control corporal",
+        "peso": 15,
+        "criterios": [
+          {
+            "id": "C1",
+            "codigo": "C.1",
+            "nombre": "Postura y relajación",
+            "corto": "Postura",
+            "peso": 15,
+            "descriptores": {
+              "4": "Postura equilibrada y sin tensiones en todo el repertorio; corrige sola cualquier desajuste.",
+              "3": "Postura correcta casi siempre, con alguna tensión puntual en los pasajes difíciles.",
+              "2": "Postura aceptable con recordatorios; tensiones frecuentes en hombros o mano izquierda.",
+              "1": "Postura inestable que dificulta tocar; necesita corrección constante."
+            }
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "nombre": "Técnica",
+        "peso": 35,
+        "criterios": [
+          {
+            "id": "C2",
+            "codigo": "C.2",
+            "nombre": "Afinación y posiciones",
+            "corto": "Afinación",
+            "peso": 10,
+            "descriptores": {
+              "4": "Afinación precisa de la primera a la quinta posición y en los cambios.",
+              "3": "Afinación correcta, con desajustes puntuales en los cambios.",
+              "2": "Afinación irregular en las posiciones altas; corrige si se le indica.",
+              "1": "Afinación insegura incluso en primera posición."
+            }
+          },
+          {
+            "id": "C3",
+            "codigo": "C.3",
+            "nombre": "Escalas y arpegios",
+            "corto": "Escalas",
+            "peso": 10,
+            "descriptores": {
+              "4": "Escalas y arpegios de tres octavas fluidos, con pulso estable y buena afinación.",
+              "3": "Escalas de tres octavas completas, con algún desajuste de pulso o afinación.",
+              "2": "Escalas de dos octavas seguras; las de tres, todavía con paradas.",
+              "1": "Escalas incompletas o con errores frecuentes."
+            }
+          },
+          {
+            "id": "C4",
+            "codigo": "C.4",
+            "nombre": "Golpes de arco",
+            "corto": "Golpes de arco",
+            "peso": 15,
+            "descriptores": {
+              "4": "Détaché, martelé y staccato claros y adecuados al carácter de cada pasaje.",
+              "3": "Golpes de arco correctos, con alguna irregularidad de velocidad o de punto de contacto.",
+              "2": "Distingue los golpes de arco, pero sin un control constante.",
+              "1": "Todavía no diferencia los golpes de arco trabajados."
+            }
+          }
+        ]
+      },
+      {
+        "id": "B3",
+        "nombre": "Sonido e interpretación",
+        "peso": 30,
+        "criterios": [
+          {
+            "id": "C5",
+            "codigo": "C.5",
+            "nombre": "Calidad del sonido",
+            "corto": "Sonido",
+            "peso": 15,
+            "descriptores": {
+              "4": "Sonido lleno y estable, con buena distribución del arco y vibrato inicial.",
+              "3": "Buen sonido en general; pierde calidad en los cambios de cuerda o de arco.",
+              "2": "Sonido irregular, con ruidos o presión desigual.",
+              "1": "Sonido débil o forzado en la mayor parte del repertorio."
+            }
+          },
+          {
+            "id": "C6",
+            "codigo": "C.6",
+            "nombre": "Fraseo y estilo",
+            "corto": "Fraseo",
+            "peso": 15,
+            "descriptores": {
+              "4": "Fraseo con intención, dinámicas claras y un estilo adecuado a la época.",
+              "3": "Fraseo y dinámicas presentes, con algún pasaje plano.",
+              "2": "Respeta las indicaciones básicas, sin intención musical propia.",
+              "1": "Interpretación mecánica, sin dinámicas ni fraseo."
+            }
+          }
+        ]
+      },
+      {
+        "id": "B4",
+        "nombre": "Estudio y autonomía",
+        "peso": 15,
+        "criterios": [
+          {
+            "id": "C7",
+            "codigo": "C.7",
+            "nombre": "Hábitos de estudio",
+            "corto": "Hábitos",
+            "peso": 10,
+            "descriptores": {
+              "4": "Estudia con regularidad, con un plan y con estrategias que elige por su cuenta.",
+              "3": "Estudia con regularidad y sigue las estrategias propuestas.",
+              "2": "Estudia de forma irregular o sin una estrategia clara.",
+              "1": "Estudio escaso o solo la víspera de la clase."
+            }
+          },
+          {
+            "id": "C8",
+            "codigo": "C.8",
+            "nombre": "Escucha y autoevaluación",
+            "corto": "Escucha",
+            "peso": 5,
+            "descriptores": {
+              "4": "Detecta sus errores al escucharse y propone cómo corregirlos.",
+              "3": "Detecta los errores principales con alguna ayuda.",
+              "2": "Detecta errores solo cuando se le señalan.",
+              "1": "No identifica sus errores al escucharse."
+            }
+          }
+        ]
+      },
+      {
+        "id": "B5",
+        "nombre": "Lectura e improvisación",
+        "peso": 5,
+        "criterios": [
+          {
+            "id": "C9",
+            "codigo": "C.9",
+            "nombre": "Lectura a primera vista e improvisación",
+            "corto": "Lectura",
+            "peso": 5,
+            "descriptores": {
+              "4": "Lee fragmentos nuevos con pulso estable e improvisa con ideas propias.",
+              "3": "Lee manteniendo el pulso, con pequeños errores; improvisa sobre modelos.",
+              "2": "Lee con paradas; improvisa con mucha ayuda.",
+              "1": "No mantiene el pulso al leer ni se anima a improvisar."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "uds": [
+    {
+      "id": "UD1",
+      "titulo": "Cuerpo y postura",
+      "tipo": "estructural",
+      "trimestres": {
+        "T1": "principal",
+        "T2": "seguimiento",
+        "T3": "seguimiento"
+      },
+      "criterios": [
+        "C1"
+      ],
+      "contenidos": "Equilibrio, relajación y colocación del instrumento; relación entre postura y sonido."
+    },
+    {
+      "id": "UD2",
+      "titulo": "Cómo estudiar",
+      "tipo": "estructural",
+      "trimestres": {
+        "T1": "principal",
+        "T2": "seguimiento",
+        "T3": "seguimiento"
+      },
+      "criterios": [
+        "C7",
+        "C8"
+      ],
+      "contenidos": "Plan semanal, sesiones cortas y repartidas, tempo lento, fragmentación y autoescucha."
+    },
+    {
+      "id": "UD3",
+      "titulo": "Escalas, afinación y posiciones",
+      "tipo": "tecnica",
+      "trimestres": {
+        "T1": "principal",
+        "T2": "principal",
+        "T3": "principal"
+      },
+      "criterios": [
+        "C2",
+        "C3"
+      ],
+      "contenidos": "Escalas y arpegios de tres octavas, cambios hasta la quinta posición y dedo guía."
+    },
+    {
+      "id": "UD4",
+      "titulo": "El arco: golpes y sonido",
+      "tipo": "tecnica",
+      "trimestres": {
+        "T1": "principal",
+        "T2": "principal",
+        "T3": "seguimiento"
+      },
+      "criterios": [
+        "C4",
+        "C5"
+      ],
+      "contenidos": "Détaché, martelé y staccato; distribución del arco, punto de contacto y vibrato inicial."
+    },
+    {
+      "id": "UD5",
+      "titulo": "Repertorio por épocas",
+      "tipo": "repertorio",
+      "trimestres": {
+        "T1": "principal",
+        "T2": "principal",
+        "T3": "principal"
+      },
+      "criterios": [
+        "C5",
+        "C6"
+      ],
+      "contenidos": "Una obra por trimestre: Barroco, Clasicismo y Romanticismo; fraseo, estilo y actuación en público."
+    },
+    {
+      "id": "UD6",
+      "titulo": "Leer e improvisar",
+      "tipo": "estructural",
+      "trimestres": {
+        "T1": "seguimiento",
+        "T2": "principal",
+        "T3": "seguimiento"
+      },
+      "criterios": [
+        "C9"
+      ],
+      "contenidos": "Lectura a primera vista con pulso estable e improvisación sobre el repertorio."
+    }
+  ],
+  "insignias": [
+    {
+      "id": "vibrato-inicial",
+      "nombre": "Vibrato inicial",
+      "tipo": "dominio",
+      "icono": "vibrato",
+      "descripcion": "Vibrato regular en notas largas"
+    },
+    {
+      "id": "dobles-sencillas",
+      "nombre": "Dobles cuerdas sencillas",
+      "tipo": "dominio",
+      "icono": "terceras",
+      "descripcion": "Dobles cuerdas con una cuerda al aire, afinadas"
+    },
+    {
+      "id": "martele",
+      "nombre": "Martelé",
+      "tipo": "dominio",
+      "icono": "martele",
+      "descripcion": "Ataque claro y nota parada en la mitad superior del arco"
+    },
+    {
+      "id": "staccato",
+      "nombre": "Staccato",
+      "tipo": "dominio",
+      "icono": "staccato",
+      "descripcion": "Varias notas separadas en un mismo arco"
+    },
+    {
+      "id": "posiciones-5",
+      "nombre": "Hasta la quinta posición",
+      "tipo": "dominio",
+      "icono": "posiciones",
+      "descripcion": "Cambios afinados de la primera a la quinta posición"
+    },
+    {
+      "id": "escalas-3oct",
+      "nombre": "Escalas de tres octavas",
+      "tipo": "dominio",
+      "icono": "escala",
+      "descripcion": "Escala y arpegios de tres octavas"
+    },
+    {
+      "id": "estudio-completo",
+      "nombre": "Un estudio completo",
+      "tipo": "dominio",
+      "icono": "estudio",
+      "descripcion": "Un estudio de nivel intermedio de principio a fin"
+    },
+    {
+      "id": "audicion-1",
+      "nombre": "Audición 1",
+      "tipo": "hito",
+      "icono": "audicion",
+      "descripcion": "Audición del 1.er trimestre"
+    },
+    {
+      "id": "audicion-2",
+      "nombre": "Audición 2",
+      "tipo": "hito",
+      "icono": "audicion",
+      "descripcion": "Audición del 2.º trimestre"
+    },
+    {
+      "id": "audicion-3",
+      "nombre": "Audición 3",
+      "tipo": "hito",
+      "icono": "audicion",
+      "descripcion": "Audición del 3.er trimestre"
+    },
+    {
+      "id": "control-1",
+      "nombre": "Control 1",
+      "tipo": "hito",
+      "icono": "control",
+      "descripcion": "Control técnico del 1.er trimestre"
+    },
+    {
+      "id": "control-2",
+      "nombre": "Control 2",
+      "tipo": "hito",
+      "icono": "control",
+      "descripcion": "Control técnico del 2.º trimestre"
+    },
+    {
+      "id": "control-3",
+      "nombre": "Control 3",
+      "tipo": "hito",
+      "icono": "control",
+      "descripcion": "Control técnico del 3.er trimestre"
+    },
+    {
+      "id": "obra-barroca",
+      "nombre": "Obra barroca",
+      "tipo": "hito",
+      "icono": "obra",
+      "textoIcono": "B",
+      "descripcion": "Obra del Barroco terminada"
+    },
+    {
+      "id": "obra-clasica",
+      "nombre": "Obra clásica",
+      "tipo": "hito",
+      "icono": "obra",
+      "textoIcono": "C",
+      "descripcion": "Obra del Clasicismo terminada"
+    },
+    {
+      "id": "obra-romantica",
+      "nombre": "Obra romántica",
+      "tipo": "hito",
+      "icono": "obra",
+      "textoIcono": "R",
+      "descripcion": "Obra del Romanticismo terminada"
+    },
+    {
+      "id": "de-memoria",
+      "nombre": "De memoria",
+      "tipo": "hito",
+      "icono": "memoria",
+      "descripcion": "Una obra tocada de memoria en público"
+    },
+    {
+      "id": "estudio-kayser-4",
+      "nombre": "Kayser n.º 4",
+      "tipo": "hito",
+      "icono": "estudio",
+      "descripcion": "Estudio validado"
+    },
+    {
+      "id": "estudio-kayser-10",
+      "nombre": "Kayser n.º 10",
+      "tipo": "hito",
+      "icono": "estudio",
+      "descripcion": "Estudio validado"
+    },
+    {
+      "id": "estudio-mazas-2",
+      "nombre": "Mazas n.º 2",
+      "tipo": "hito",
+      "icono": "estudio",
+      "descripcion": "Estudio validado"
+    },
+    {
+      "id": "estudio-kreutzer-2",
+      "nombre": "Kreutzer n.º 2",
+      "tipo": "hito",
+      "icono": "estudio",
+      "descripcion": "Estudio validado"
+    }
+  ],
+  "liga": {
+    "nivelInicial": 5,
+    "niveles": {
+      "5": [
+        "vibrato-inicial",
+        "dobles-sencillas",
+        "martele",
+        "staccato"
+      ],
+      "6": [
+        "posiciones-5",
+        "escalas-3oct",
+        "estudio-completo"
+      ]
+    }
+  },
+  "minimos": [
+    {
+      "id": "M1",
+      "texto": "Audiciones",
+      "detalle": "Al menos dos en el curso",
+      "insignias": [
+        "audicion-1",
+        "audicion-2",
+        "audicion-3"
+      ],
+      "requeridas": 2
+    },
+    {
+      "id": "M2",
+      "texto": "Controles",
+      "detalle": "Al menos dos en el curso",
+      "insignias": [
+        "control-1",
+        "control-2",
+        "control-3"
+      ],
+      "requeridas": 2
+    },
+    {
+      "id": "M3",
+      "texto": "Una obra de cada periodo",
+      "detalle": "Barroco, Clasicismo y Romanticismo",
+      "insignias": [
+        "obra-barroca",
+        "obra-clasica",
+        "obra-romantica"
+      ],
+      "requeridas": 3
+    },
+    {
+      "id": "M4",
+      "texto": "Una obra de memoria",
+      "insignias": [
+        "de-memoria"
+      ],
+      "requeridas": 1
+    },
+    {
+      "id": "M5",
+      "texto": "Estudios",
+      "detalle": "Cuatro estudios validados",
+      "insignias": [
+        "estudio-kayser-4",
+        "estudio-kayser-10",
+        "estudio-mazas-2",
+        "estudio-kreutzer-2"
+      ],
+      "requeridas": 4
+    },
+    {
+      "id": "M6",
+      "texto": "Escalas de tres octavas",
+      "insignias": [
+        "escalas-3oct"
+      ],
+      "requeridas": 1
+    },
+    {
+      "id": "M7",
+      "texto": "Dominio según la rúbrica",
+      "detalle": "Logro básico o más en todos los bloques",
+      "tipo": "rubrica"
+    }
+  ],
+  "repertorio": {
+    "T1": {
+      "obra": "Vivaldi, Concierto en la menor op. 3 n.º 6, I",
+      "alternativas": [
+        "Telemann, Fantasía para violín solo n.º 1",
+        "Corelli, Sonata op. 5 n.º 8, Preludio"
+      ],
+      "estudios": [
+        "Kayser, op. 20 n.º 4"
+      ],
+      "escalas": "Sol mayor y la menor en tres octavas, con arpegios",
+      "arco": "Détaché, martelé y staccato"
+    },
+    "T2": {
+      "obra": "Schubert, Sonatina en re mayor D 384, I",
+      "alternativas": [
+        "Schubert, Sonatina en la menor D 385, I"
+      ],
+      "estudios": [
+        "Kayser, op. 20 n.º 10",
+        "Mazas, op. 36 n.º 2"
+      ],
+      "escalas": "La mayor y si♭ mayor en tres octavas",
+      "arco": "Spiccato inicial y cambios de cuerda"
+    },
+    "T3": {
+      "obra": "Dancla, Air varié op. 89 n.º 1",
+      "alternativas": [
+        "Seitz, Concierto n.º 2 op. 13, I",
+        "Rieding, Concierto en si menor op. 35, I"
+      ],
+      "estudios": [
+        "Kreutzer, 42 estudios, n.º 2"
+      ],
+      "escalas": "Re mayor y do menor en tres octavas, con terceras quebradas",
+      "arco": "Détaché en la punta y en el talón"
+    }
+  },
+  "temporadas": [
+    {
+      "id": "T1-1",
+      "trimestre": "T1",
+      "semanas": [
+        1,
+        3
+      ],
+      "nombre": "Descubrimiento",
+      "ambientacion": "La partitura nueva",
+      "reto": {
+        "nombre": "La barra de días",
+        "descripcion": "Entre todo el grupo, llenar la barra con días de estudio.",
+        "meta": 60,
+        "unidad": "días de estudio"
+      },
+      "desafio": "Lectura exprés: un fragmento nuevo cada viernes",
+      "objeto": {
+        "id": "peg-violin",
+        "nombre": "Pegatina de violín",
+        "valor": "violin"
+      },
+      "secundarias": [
+        "Escucha dos versiones del concierto de Vivaldi y quédate con una idea de cada una",
+        "Busca en qué año se publicó «L'estro armonico»"
+      ]
+    },
+    {
+      "id": "T1-2",
+      "trimestre": "T1",
+      "semanas": [
+        4,
+        6
+      ],
+      "nombre": "Incorporación",
+      "ambientacion": "El taller del luthier",
+      "reto": {
+        "nombre": "Biblioteca de escuchas",
+        "descripcion": "Cada alumno recomienda una grabación de una obra barroca.",
+        "meta": 6,
+        "unidad": "recomendaciones"
+      },
+      "desafio": "Lectura exprés: un fragmento nuevo cada viernes",
+      "objeto": {
+        "id": "peg-metronomo",
+        "nombre": "Pegatina de metrónomo",
+        "valor": "control"
+      },
+      "secundarias": [
+        "Toca la primera frase con otra digitación y compara las dos grabaciones",
+        "Escucha una sonata de Corelli y anota qué adornos oyes"
+      ]
+    },
+    {
+      "id": "T1-3",
+      "trimestre": "T1",
+      "semanas": [
+        7,
+        9
+      ],
+      "nombre": "Apuntalamiento",
+      "ambientacion": "La sala de ensayo",
+      "reto": {
+        "nombre": "Memoria colectiva",
+        "descripcion": "La barra se llena cuando cada alumno toca en clase un fragmento de memoria.",
+        "meta": 6,
+        "unidad": "fragmentos"
+      },
+      "desafio": "Improvisa ocho compases sobre el tema de tu obra",
+      "objeto": {
+        "id": "peg-foco",
+        "nombre": "Pegatina de foco",
+        "valor": "audicion"
+      },
+      "secundarias": [
+        "Graba la exposición a dos tempos distintos",
+        "Escribe en una frase qué quieres que sienta el público"
+      ]
+    },
+    {
+      "id": "T1-4",
+      "trimestre": "T1",
+      "semanas": [
+        10,
+        12
+      ],
+      "nombre": "Maestría",
+      "ambientacion": "Gran concierto",
+      "reto": {
+        "nombre": "Concierto del grupo",
+        "descripcion": "La barra se llena con los ensayos con pianista de todo el grupo.",
+        "meta": 6,
+        "unidad": "ensayos"
+      },
+      "desafio": "Toca tu obra para alguien de tu familia",
+      "objeto": {
+        "id": "peg-banderin",
+        "nombre": "Banderín de temporada",
+        "valor": "reto"
+      },
+      "secundarias": [
+        "Prepara una presentación de diez segundos para la audición",
+        "Escucha la grabación de tu primera semana y compárala con la de hoy"
+      ]
+    },
+    {
+      "id": "T2-1",
+      "trimestre": "T2",
+      "semanas": [
+        1,
+        3
+      ],
+      "nombre": "Descubrimiento",
+      "ambientacion": "Viena, 1816",
+      "reto": {
+        "nombre": "La barra de días",
+        "descripcion": "Entre todo el grupo, llenar la barra con días de estudio.",
+        "meta": 60,
+        "unidad": "días de estudio"
+      },
+      "desafio": "Lectura exprés",
+      "objeto": {
+        "id": "peg-nota-2",
+        "nombre": "Pegatina de corchea dorada",
+        "valor": "nota"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T2-2",
+      "trimestre": "T2",
+      "semanas": [
+        4,
+        6
+      ],
+      "nombre": "Incorporación",
+      "ambientacion": "El salón de música",
+      "reto": {
+        "nombre": "Biblioteca de escuchas",
+        "descripcion": "Cada alumno recomienda una grabación de una obra clásica.",
+        "meta": 6,
+        "unidad": "recomendaciones"
+      },
+      "desafio": "Lectura exprés",
+      "objeto": {
+        "id": "peg-estudio",
+        "nombre": "Pegatina de partitura",
+        "valor": "obra"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T2-3",
+      "trimestre": "T2",
+      "semanas": [
+        7,
+        9
+      ],
+      "nombre": "Apuntalamiento",
+      "ambientacion": "La sala de ensayo",
+      "reto": {
+        "nombre": "Memoria colectiva",
+        "descripcion": "Cada alumno toca en clase un fragmento de memoria.",
+        "meta": 6,
+        "unidad": "fragmentos"
+      },
+      "desafio": "Improvisa una cadencia breve",
+      "objeto": {
+        "id": "peg-sonido",
+        "nombre": "Pegatina de ondas",
+        "valor": "sonido"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T2-4",
+      "trimestre": "T2",
+      "semanas": [
+        10,
+        11
+      ],
+      "nombre": "Maestría",
+      "ambientacion": "Gran concierto",
+      "reto": {
+        "nombre": "Concierto del grupo",
+        "descripcion": "Ensayos con pianista de todo el grupo.",
+        "meta": 6,
+        "unidad": "ensayos"
+      },
+      "desafio": "Toca tu obra para alguien de tu familia",
+      "objeto": {
+        "id": "peg-estrella-2",
+        "nombre": "Estrella de concierto",
+        "valor": "estrella"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T3-1",
+      "trimestre": "T3",
+      "semanas": [
+        1,
+        3
+      ],
+      "nombre": "Descubrimiento",
+      "ambientacion": "París, 1860",
+      "reto": {
+        "nombre": "La barra de días",
+        "descripcion": "Entre todo el grupo, llenar la barra con días de estudio.",
+        "meta": 60,
+        "unidad": "días de estudio"
+      },
+      "desafio": "Lectura exprés",
+      "objeto": {
+        "id": "peg-vibrato",
+        "nombre": "Pegatina de vibrato",
+        "valor": "vibrato"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T3-2",
+      "trimestre": "T3",
+      "semanas": [
+        4,
+        6
+      ],
+      "nombre": "Incorporación",
+      "ambientacion": "El taller del luthier",
+      "reto": {
+        "nombre": "Biblioteca de escuchas",
+        "descripcion": "Cada alumno recomienda una grabación de una obra romántica.",
+        "meta": 6,
+        "unidad": "recomendaciones"
+      },
+      "desafio": "Lectura exprés",
+      "objeto": {
+        "id": "peg-arco",
+        "nombre": "Pegatina de arco",
+        "valor": "arco"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T3-3",
+      "trimestre": "T3",
+      "semanas": [
+        7,
+        8
+      ],
+      "nombre": "Apuntalamiento",
+      "ambientacion": "La sala de ensayo",
+      "reto": {
+        "nombre": "Memoria colectiva",
+        "descripcion": "Cada alumno toca en clase un fragmento de memoria.",
+        "meta": 6,
+        "unidad": "fragmentos"
+      },
+      "desafio": "Improvisa una variación",
+      "objeto": {
+        "id": "peg-memoria",
+        "nombre": "Pegatina de memoria",
+        "valor": "memoria"
+      },
+      "secundarias": []
+    },
+    {
+      "id": "T3-4",
+      "trimestre": "T3",
+      "semanas": [
+        9,
+        10
+      ],
+      "nombre": "Maestría",
+      "ambientacion": "Gran concierto",
+      "reto": {
+        "nombre": "Concierto del grupo",
+        "descripcion": "Ensayos con pianista de todo el grupo.",
+        "meta": 6,
+        "unidad": "ensayos"
+      },
+      "desafio": "Toca tu obra para alguien de tu familia",
+      "objeto": {
+        "id": "peg-trofeo",
+        "nombre": "Banderín de fin de curso",
+        "valor": "reto"
+      },
+      "secundarias": []
+    }
+  ],
+  "misiones": [
+    {
+      "id": "T1-S1",
+      "titulo": "Punto de partida",
+      "objetivos": [
+        "Escala de sol mayor en tres octavas a negra = 60, con hombros y cuello sueltos.",
+        "Plan de estudio de la semana en la aplicación."
+      ],
+      "logradaSi": "La escala sale entera, sin paradas y con las notas de llegada afinadas; el plan se cumple al menos cuatro días.",
+      "criterios": [
+        "C1",
+        "C3",
+        "C7"
+      ],
+      "uds": [
+        "UD1",
+        "UD2",
+        "UD3"
+      ],
+      "minutosDia": 20,
+      "dias": 5,
+      "estrategia": "Toca cada octava por separado antes de unirlas.",
+      "pregunta": "¿Qué octava te cuesta más y por qué?"
+    },
+    {
+      "id": "T1-S2",
+      "titulo": "Notas largas",
+      "objetivos": [
+        "Vivaldi, primera frase con arco entero y sonido igual.",
+        "Notas largas en las cuatro cuerdas, contando ocho pulsos."
+      ],
+      "logradaSi": "La primera frase suena sin cortes al cambiar de arco y las notas largas no pierden sonido al final.",
+      "criterios": [
+        "C1",
+        "C5",
+        "C4"
+      ],
+      "uds": [
+        "UD1",
+        "UD4",
+        "UD5"
+      ],
+      "minutosDia": 20,
+      "dias": 5,
+      "estrategia": "Divide el arco en cuatro partes y gasta una en cada pulso.",
+      "pregunta": "¿En qué parte del arco pierdes sonido?",
+      "insignias": [
+        "vibrato-inicial"
+      ]
+    },
+    {
+      "id": "T1-S3",
+      "titulo": "Détaché y posiciones",
+      "objetivos": [
+        "Kayser n.º 4 a negra = 72 en détaché.",
+        "Cambios entre primera y tercera posición con dedo guía."
+      ],
+      "logradaSi": "El détaché es igual en todas las cuerdas y los cambios llegan afinados.",
+      "criterios": [
+        "C2",
+        "C4",
+        "C8"
+      ],
+      "uds": [
+        "UD2",
+        "UD3",
+        "UD4"
+      ],
+      "minutosDia": 25,
+      "dias": 5,
+      "estrategia": "Practica cada cambio tres veces lento antes de tocar la línea completa.",
+      "pregunta": "¿Qué cambio de posición falla más y qué has probado para arreglarlo?",
+      "insignias": [
+        "dobles-sencillas"
+      ]
+    },
+    {
+      "id": "T1-S4",
+      "titulo": "Arpegios y fraseo",
+      "objetivos": [
+        "Arpegios de sol mayor en tres octavas.",
+        "Vivaldi: dinámicas de la exposición escritas en la partitura.",
+        "Lectura a primera vista en clase."
+      ],
+      "logradaSi": "Los arpegios salen sin paradas, las dinámicas se oyen en la grabación y la lectura mantiene el pulso.",
+      "criterios": [
+        "C3",
+        "C6",
+        "C9"
+      ],
+      "uds": [
+        "UD3",
+        "UD5",
+        "UD6"
+      ],
+      "minutosDia": 25,
+      "dias": 5,
+      "estrategia": "Graba la exposición y comprueba si se oyen tus dinámicas.",
+      "pregunta": "¿Se oyen en la grabación las dinámicas que has escrito?"
+    },
+    {
+      "id": "T1-S5",
+      "titulo": "Martelé",
+      "objetivos": [
+        "Kayser n.º 4 en martelé, en la mitad superior del arco.",
+        "Vivaldi: las corcheas del primer solo en martelé."
+      ],
+      "logradaSi": "Cada nota empieza con un ataque claro y se para antes de la siguiente.",
+      "criterios": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "uds": [
+        "UD2",
+        "UD4",
+        "UD5"
+      ],
+      "minutosDia": 25,
+      "dias": 5,
+      "estrategia": "Prepara el peso antes de cada nota y suéltalo en cuanto suene.",
+      "pregunta": "¿Cómo has notado si el ataque era claro?",
+      "insignias": [
+        "martele"
+      ]
+    },
+    {
+      "id": "T1-S6",
+      "titulo": "Cambios en la obra",
+      "objetivos": [
+        "Vivaldi: los cambios de posición de la exposición, con dedo guía.",
+        "Vídeo de perfil para revisar la postura."
+      ],
+      "logradaSi": "Los cambios llegan afinados y el hombro izquierdo no se eleva.",
+      "criterios": [
+        "C1",
+        "C2",
+        "C6"
+      ],
+      "uds": [
+        "UD1",
+        "UD3",
+        "UD5"
+      ],
+      "minutosDia": 25,
+      "dias": 5,
+      "estrategia": "Canta la nota de llegada antes de cada cambio.",
+      "pregunta": "¿Qué has visto en el vídeo de perfil?",
+      "insignias": [
+        "posiciones-5"
+      ]
+    },
+    {
+      "id": "T1-S7",
+      "titulo": "Velocidad y sonido",
+      "objetivos": [
+        "Escala y arpegios de sol mayor en tres velocidades.",
+        "Comparar la grabación de la semana 2 con la de esta."
+      ],
+      "logradaSi": "Las tres velocidades salen sin paradas y la reflexión nombra dos mejoras y un aspecto pendiente.",
+      "criterios": [
+        "C3",
+        "C5",
+        "C8"
+      ],
+      "uds": [
+        "UD2",
+        "UD3",
+        "UD4"
+      ],
+      "minutosDia": 30,
+      "dias": 5,
+      "estrategia": "Sube el metrónomo solo cuando salga limpio tres veces seguidas.",
+      "pregunta": "¿Qué dos cosas han mejorado desde la semana 2?",
+      "insignias": [
+        "escalas-3oct"
+      ]
+    },
+    {
+      "id": "T1-S8",
+      "titulo": "Staccato",
+      "objetivos": [
+        "Kayser n.º 4 en staccato, con varias notas por arco.",
+        "Vivaldi: afinación de los pasajes en tercera posición."
+      ],
+      "logradaSi": "Las notas del staccato salen iguales y separadas, y los pasajes en tercera posición, afinados.",
+      "criterios": [
+        "C2",
+        "C4",
+        "C6"
+      ],
+      "uds": [
+        "UD3",
+        "UD4",
+        "UD5"
+      ],
+      "minutosDia": 30,
+      "dias": 5,
+      "estrategia": "Empieza con dos notas por arco y añade una cada día.",
+      "pregunta": "¿Cuántas notas por arco consigues sin perder la igualdad?",
+      "insignias": [
+        "staccato"
+      ]
+    },
+    {
+      "id": "T1-S9",
+      "titulo": "Memoria e invención",
+      "objetivos": [
+        "Vivaldi: la exposición de memoria.",
+        "Improvisar una variación de ocho compases sobre el tema."
+      ],
+      "logradaSi": "La exposición de memoria sale sin paradas y la variación mantiene el pulso.",
+      "criterios": [
+        "C5",
+        "C9",
+        "C7"
+      ],
+      "uds": [
+        "UD2",
+        "UD5",
+        "UD6"
+      ],
+      "minutosDia": 30,
+      "dias": 5,
+      "estrategia": "Memoriza por frases y tócalas en desorden.",
+      "pregunta": "¿Qué frase se te olvida y cómo la vas a asegurar?"
+    },
+    {
+      "id": "T1-S10",
+      "titulo": "Ensayo con pianista",
+      "objetivos": [
+        "Ensayo grabado del primer movimiento con pianista."
+      ],
+      "logradaSi": "Violín y piano van juntos en las entradas y en los finales de frase.",
+      "criterios": [
+        "C1",
+        "C5",
+        "C6"
+      ],
+      "uds": [
+        "UD1",
+        "UD5"
+      ],
+      "minutosDia": 35,
+      "dias": 5,
+      "estrategia": "Escucha la parte del piano antes del ensayo.",
+      "pregunta": "¿En qué momentos te has sentido más seguro con el piano?"
+    },
+    {
+      "id": "T1-S11",
+      "titulo": "Control",
+      "objetivos": [
+        "Control del trimestre: escalas y arpegios de sol mayor y la menor en tres octavas, Kayser n.º 4 y cambios de posición."
+      ],
+      "logradaSi": "Logro básico o más en los tres criterios. El control completo se valora además con la rúbrica para la evaluación del trimestre.",
+      "criterios": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "uds": [
+        "UD3",
+        "UD4"
+      ],
+      "minutosDia": 35,
+      "dias": 5,
+      "estrategia": "Haz un simulacro del control con un familiar de público.",
+      "pregunta": "¿Qué parte del control te ha salido mejor?",
+      "hitos": [
+        "control-1"
+      ],
+      "insignias": [
+        "estudio-kayser-4"
+      ]
+    },
+    {
+      "id": "T1-S12",
+      "titulo": "Audición: jefe final",
+      "objetivos": [
+        "Ensayo general con pianista, grabado.",
+        "Audición del primer movimiento de Vivaldi."
+      ],
+      "logradaSi": "El ensayo general mantiene el carácter y va junto con el piano. La audición no da puntos: da los hitos y guarda la grabación.",
+      "criterios": [
+        "C1",
+        "C5",
+        "C6"
+      ],
+      "uds": [
+        "UD5"
+      ],
+      "minutosDia": 35,
+      "dias": 5,
+      "estrategia": "Toca la obra entera una vez al día, sin parar, como en la audición.",
+      "pregunta": "¿Qué te llevas de tu primera audición del curso?",
+      "hitos": [
+        "audicion-1",
+        "obra-barroca"
+      ],
+      "insignias": [
+        "de-memoria"
+      ]
+    }
+  ]
+}

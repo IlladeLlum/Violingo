@@ -1,3 +1,8 @@
+# Cursos privados: nunca se suben al repositorio público
+privado/
+*.privado.json
+curso-3ep*.json
+
 # Logs
 logs
 *.log
