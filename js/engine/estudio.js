@@ -89,6 +89,7 @@ export function resumenSemana(sesiones, semana, p, pausas = []) {
     dias,
     diasEstudio,
     minutos: dias.reduce((t, d) => t + d.computables, 0),
+    minutosReales: dias.reduce((t, d) => t + d.minutos, 0), // sin aplicar el tope
     sesiones: dias.reduce((t, d) => t + d.sesiones.length, 0),
     diasRepartidos: dias.filter((d) => d.repartido).length,
     diasTope: dias.filter((d) => d.superaTope).length,

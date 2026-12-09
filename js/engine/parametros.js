@@ -28,7 +28,10 @@ export const PARAMETROS_BASE = {
     horaInusualDesde: 23, // nuevo
     horaInusualHasta: 7, // nuevo
     repetirSeguidas: 2, // nuevo
+    repetirFactorUmbral: 5, // nuevo: «mucho tiempo» = al menos 5 veces el umbral diario en la semana
   },
+  // Equivalencia orientativa de 1 a 10 en la vista del docente (nuevo): desactivada por defecto.
+  evaluacion: { equivalencia10: false },
 };
 
 // Valores por edad. Bloque sugerido y aviso de sesión larga: nuevos (paso 3).
@@ -60,7 +63,7 @@ export function franjaDeEdad(edad) {
   return '14+';
 }
 
-function fusionar(base, extra) {
+export function fusionar(base, extra) {
   if (!extra) return base;
   const out = Array.isArray(base) ? [...base] : { ...base };
   for (const [k, v] of Object.entries(extra)) {

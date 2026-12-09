@@ -1,9 +1,9 @@
 // Violingo · aplicación. © 2026 Albert Grimalt Oliver. Todos los derechos reservados.
 import {
-  cargarEstado, guardarEstado, crearEstadoDemo, cursosGuardados, guardarCurso, validarCurso, borrarEstado, borrarCursosGuardados, ahoraDe,
+  cargarEstado, guardarEstado, crearEstadoDemo, prepararEstado, cursosGuardados, guardarCurso, validarCurso, borrarEstado, borrarCursosGuardados, ahoraDe,
 } from './estado.js';
-import { construirContexto } from './contexto.js';
-import { crearAlumnoDemo, fechaDemo } from './demo.js';
+import { construirContexto, contextoDocente } from './contexto.js';
+import { codigoPrincipal } from './demo.js';
 import {
   iniciarSesion, pausarSesion, reanudarSesion, terminarSesion, cerrarSiCambioDeDia, sesionManual, msActivos,
 } from './engine/estudio.js';
@@ -18,25 +18,56 @@ import { vistaMision, vistaGrabar } from './views/alumno/mision.js';
 import { vistaEstudiar } from './views/alumno/estudiar.js';
 import { vistaProgreso, vistaLiga } from './views/alumno/progreso.js';
 import { vistaTaller, vistaTemporada, vistaItinerario, vistaAjustes, objetosDisponibles } from './views/alumno/extras.js';
+import { cabeceraFamilia, vistaResumenFamilia, montarResumenFamilia, vistaPausa, vistaConfirmar } from './views/familia/familia.js';
+import { navDocente, vistaProgramacion } from './views/docente/comun.js';
+import { vistaGrupo, vistaAlertas, vistaDatos } from './views/docente/grupo.js';
+import { vistaValorar, montarValorar } from './views/docente/valorar.js';
+import { vistaMisiones } from './views/docente/misiones.js';
+import { vistaFichaAlumno } from './views/docente/ficha.js';
+import { vistaTemporadasDocente } from './views/docente/temporadas.js';
+import { vistaCursos } from './views/docente/cursos.js';
+import { vistaParametros } from './views/docente/parametros.js';
+import { accionesDocente } from './acciones/docente.js';
+import { accionesFamilia } from './acciones/familia.js';
+import { accionesCursos } from './acciones/cursos.js';
 import { empezarGrabacion, pararGrabacion, guardarGrabacion, leerGrabacion } from './grabadora.js';
 
 const VISTAS = {
-  inicio: { render: vistaInicio, nav: 'inicio' },
-  mision: { render: vistaMision, nav: 'mision' },
-  grabar: { render: vistaGrabar, nav: 'mision', montar: montarGrabar },
-  estudiar: { render: vistaEstudiar, nav: 'estudiar' },
-  progreso: { render: vistaProgreso, nav: 'progreso' },
-  liga: { render: vistaLiga, nav: 'progreso' },
-  taller: { render: vistaTaller, nav: 'taller' },
-  temporada: { render: vistaTemporada, nav: 'inicio' },
-  itinerario: { render: vistaItinerario, nav: 'inicio' },
-  ajustes: { render: vistaAjustes, nav: 'inicio' },
+  alumno: {
+    inicio: { render: vistaInicio, nav: 'inicio', titulo: 'Inicio' },
+    mision: { render: vistaMision, nav: 'mision', titulo: 'Misión' },
+    grabar: { render: vistaGrabar, nav: 'mision', montar: montarGrabar, titulo: 'Grabar' },
+    estudiar: { render: vistaEstudiar, nav: 'estudiar', titulo: 'Estudiar' },
+    progreso: { render: vistaProgreso, nav: 'progreso', titulo: 'Progreso' },
+    liga: { render: vistaLiga, nav: 'progreso', titulo: 'Liga Histórica' },
+    taller: { render: vistaTaller, nav: 'taller', titulo: 'Taller' },
+    temporada: { render: vistaTemporada, nav: 'inicio', titulo: 'Temporada' },
+    itinerario: { render: vistaItinerario, nav: 'inicio', titulo: 'Itinerario' },
+    ajustes: { render: vistaAjustes, nav: 'inicio', titulo: 'Ajustes' },
+  },
+  familia: {
+    resumen: { render: vistaResumenFamilia, montar: montarResumenFamilia, titulo: 'Resumen para la familia' },
+    pausa: { render: vistaPausa, titulo: 'Modo pausa' },
+    confirmar: { render: vistaConfirmar, titulo: 'Confirmar el registro' },
+  },
+  docente: {
+    grupo: { render: vistaGrupo, titulo: 'Grupo' },
+    alertas: { render: vistaAlertas, titulo: 'Alertas' },
+    misiones: { render: vistaMisiones, titulo: 'Pactar la misión' },
+    valorar: { render: vistaValorar, montar: montarValorar, titulo: 'Validar y valorar' },
+    temporadas: { render: vistaTemporadasDocente, titulo: 'Temporadas y retos' },
+    programacion: { render: vistaProgramacion, titulo: 'Programación' },
+    cursos: { render: vistaCursos, titulo: 'Cursos' },
+    parametros: { render: vistaParametros, titulo: 'Parámetros' },
+    datos: { render: vistaDatos, titulo: 'Datos' },
+    alumno: { render: vistaFichaAlumno, titulo: 'Ficha del alumno', nav: 'grupo' },
+  },
 };
 
 const app = {
   estado: null,
   cursos: {},
-  ui: { trabajo: ['mision'], manual: { trabajo: ['mision'] }, borradores: {} },
+  ui: { trabajo: ['mision'], manual: { trabajo: ['mision'] }, borradores: {}, valorar: {}, pausa: {}, param: {} },
   avisados: new Set(),
   cola: [],
 };
@@ -53,9 +84,13 @@ function guardar() {
 }
 
 function ruta() {
-  const partes = (location.hash || '#/alumno/inicio').replace(/^#\/?/, '').split('/');
-  const pantalla = VISTAS[partes[1]] ? partes[1] : 'inicio';
-  return { perfil: partes[0] || 'alumno', pantalla, parametro: partes[2] || '' };
+  const partes = (location.hash || '#/alumno/inicio').replace(/^#\/?/, '').split('/').map((x) => {
+    try { return decodeURIComponent(x); } catch { return x; }
+  });
+  const perfil = VISTAS[partes[0]] ? partes[0] : 'alumno';
+  const vistas = VISTAS[perfil];
+  const pantalla = vistas[partes[1]] ? partes[1] : Object.keys(vistas)[0];
+  return { perfil, pantalla, parametro: partes[2] || '', extra: partes.slice(3) };
 }
 
 function idNuevo(prefijo) {
@@ -72,19 +107,31 @@ export function aviso(html, { icono = '', ms = 5200 } = {}) {
   setTimeout(() => el.remove(), ms);
 }
 
-function dialogo(html) {
+function dialogo(html, { ancho = false } = {}) {
   cerrarDialogo();
   const fondo = document.createElement('div');
   fondo.className = 'dialogo-fondo';
   fondo.dataset.dialogo = '';
-  fondo.innerHTML = `<div class="dialogo" role="dialog" aria-modal="true">${html}</div>`;
+  fondo.innerHTML = `<div class="dialogo ${ancho ? 'dialogo--ancho' : ''}" role="dialog" aria-modal="true">${html}</div>`;
   fondo.addEventListener('click', (e) => { if (e.target === fondo) cerrarDialogo(); });
   document.body.appendChild(fondo);
-  fondo.querySelector('button, textarea, input, a')?.focus();
+  fondo.querySelector('textarea, input, select, button, a')?.focus();
 }
 
 function cerrarDialogo() {
   document.querySelectorAll('[data-dialogo]').forEach((d) => d.remove());
+}
+
+function descargar(nombre, contenido, tipo = 'text/csv;charset=utf-8') {
+  const blob = contenido instanceof Blob ? contenido : new Blob([contenido], { type: tipo });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nombre;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
 function celebrar({ icono, titulo, texto }) {
@@ -109,7 +156,7 @@ function siguienteCelebracion() {
 
 // ---------- Mantenimiento: cambio de día, comodines y logros ----------
 
-function mantenimiento({ silencioso = false } = {}) {
+function mantenimiento({ silencioso = false, logros = true } = {}) {
   const a = alumno();
   const ahora = ahoraDe(app.estado);
   const { activa, cerrada } = cerrarSiCambioDeDia(a.activa, ahora, idNuevo('s'));
@@ -128,54 +175,67 @@ function mantenimiento({ silencioso = false } = {}) {
     if (r.nuevosProtegidos.length) {
       a.comodines.usados.push(...r.nuevosProtegidos);
       a.comodines.stock -= r.nuevosProtegidos.length;
-      if (!silencioso) aviso('Has usado un <b>comodín</b>: tu racha sigue viva.');
+      if (!silencioso && ruta().perfil === 'alumno') aviso('Has usado un <b>comodín</b>: tu racha sigue viva.');
     }
   }
-  revisarLogros({ silencioso });
+  if (logros) revisarLogros({ silencioso });
   guardar();
 }
 
+// Las celebraciones son para el alumno: lo que consiga mientras se usan las vistas de la familia o del docente
+// se celebra cuando vuelva a su vista. La primera revisión de cada alumno marca lo que ya tenía, sin celebrarlo.
 function revisarLogros({ silencioso = false } = {}) {
   const a = alumno();
-  const ctx = construirContexto(app, ruta());
   a.vistas = a.vistas || { insignias: [] };
   a.vistas.rangos = a.vistas.rangos || {};
+  const inicial = !a.vistas.iniciadas;
+  if (!inicial && ruta().perfil !== 'alumno') return;
+  const callado = silencioso || inicial;
+  const ctx = construirContexto(app, ruta());
   const vistas = new Set(a.vistas.insignias);
   for (const ins of ctx.insignias) {
     if (ins.obtenida && !vistas.has(ins.id)) {
       a.vistas.insignias.push(ins.id);
-      if (!silencioso) celebrar({ icono: iconoInsignia(ins, { tam: 120 }), titulo: '¡Nueva insignia!', texto: `${ins.nombre}. ${ins.descripcion || ''}` });
+      if (!callado) celebrar({ icono: iconoInsignia(ins, { tam: 120 }), titulo: '¡Nueva insignia!', texto: `${ins.nombre}. ${ins.descripcion || ''}` });
     }
   }
   const tri = ctx.trimestre.id;
   const visto = a.vistas.rangos[tri] ?? -1;
   if (ctx.resumenT.indice > visto) {
-    if (visto >= 0 && !silencioso) {
+    if (visto >= 0 && !callado) {
       celebrar({ icono: emblemaRango(ctx.resumenT.actual.id, { tam: 120 }), titulo: `¡Rango ${ctx.resumenT.actual.nombre}!`, texto: `Has llegado a ${ctx.resumenT.actual.xp} XP este trimestre.` });
     }
     a.vistas.rangos[tri] = ctx.resumenT.indice;
   }
+  a.vistas.iniciadas = true;
 }
 
 // ---------- Pintado ----------
 
-function barraDemo(ctx) {
+const PERFILES = [['alumno', 'Alumno', '#/alumno/inicio'], ['familia', 'Familia', '#/familia/resumen'], ['docente', 'Docente', '#/docente/grupo']];
+
+function barraDemo(ctx, r) {
   if (app.estado.modo !== 'demo') return '';
   const orden = ordenHexad(ctx.alumno.hexad);
   const opciones = (sel) => TIPOS_HEXAD.map((t) => `<option value="${t.id}" ${t.id === sel ? 'selected' : ''}>${t.nombre}</option>`).join('');
   const f = ctx.ahora;
   const fecha = `${f.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })} · ${f.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
   const abierta = app.ui.demoAbierta ?? window.innerWidth >= 700;
+  const alumnos = Object.values(app.estado.alumnos).filter((a) => app.cursos[a.curso]);
+  const selectorAlumno = r.perfil !== 'docente' && alumnos.length > 1
+    ? `<div class="demo__grupo"><label for="demo-alumno">Alumno</label><select id="demo-alumno" data-cambio="alumno-activo">${alumnos.map((a) => `<option value="${esc(a.codigo)}" ${a.codigo === ctx.alumno.codigo ? 'selected' : ''}>${esc(a.codigo)}</option>`).join('')}</select></div>`
+    : '';
+  const tipos = r.perfil === 'alumno'
+    ? `<div class="demo__grupo"><label for="demo-tipo1">Tipo</label><select id="demo-tipo1" data-cambio="demo-tipo" data-orden="1">${opciones(orden[0].id)}</select>
+      <label for="demo-tipo2">2.º</label><select id="demo-tipo2" data-cambio="demo-tipo" data-orden="2">${opciones(orden[1].id)}</select></div>
+      ${ctx.p.franja.modoEstudio ? `<button type="button" data-accion="demo-estudio" aria-pressed="${!!ctx.alumno.ajustes?.modoEstudio}">Modo estudio</button>` : ''}`
+    : '';
   return `<details data-demo ${abierta ? 'open' : ''}><summary><span class="demo__marca">Modo demostración</span><span class="demo__fecha">${esc(fecha)}</span></summary>
     <div class="demo__controles">
     <div class="demo__grupo" role="group" aria-label="Perfil">
-      <button type="button" aria-pressed="true">Alumno</button>
-      <button type="button" disabled title="Llega en el paso 4">Familia</button>
-      <button type="button" disabled title="Llega en el paso 4">Docente</button>
+      ${PERFILES.map(([id, texto, href]) => `<button type="button" data-accion="demo-perfil" data-href="${href}" aria-pressed="${r.perfil === id}">${texto}</button>`).join('')}
     </div>
-    <div class="demo__grupo"><label for="demo-tipo1">Tipo</label><select id="demo-tipo1" data-cambio="demo-tipo" data-orden="1">${opciones(orden[0].id)}</select>
-      <label for="demo-tipo2">2.º</label><select id="demo-tipo2" data-cambio="demo-tipo" data-orden="2">${opciones(orden[1].id)}</select></div>
-    ${ctx.p.franja.modoEstudio ? `<button type="button" data-accion="demo-estudio" aria-pressed="${!!ctx.alumno.ajustes?.modoEstudio}">Modo estudio</button>` : ''}
+    ${selectorAlumno}${tipos}
     <div class="demo__grupo" role="group" aria-label="Fecha simulada">
       <button type="button" data-accion="demo-dia">+1 día</button><button type="button" data-accion="demo-semana">+1 semana</button></div>
     <button type="button" data-accion="demo-reiniciar">Reiniciar</button></div></details>`;
@@ -183,24 +243,46 @@ function barraDemo(ctx) {
 
 function pintar() {
   const r = ruta();
-  const ctx = construirContexto(app, r);
-  const vista = VISTAS[r.pantalla];
-  document.getElementById('demo').innerHTML = barraDemo(ctx);
-  document.getElementById('demo').hidden = app.estado.modo !== 'demo';
+  const ctxAlumno = construirContexto(app, r);
+  const vista = VISTAS[r.perfil][r.pantalla];
+  const demo = document.getElementById('demo');
+  demo.innerHTML = barraDemo(ctxAlumno, r);
+  demo.hidden = app.estado.modo !== 'demo';
   const raiz = document.getElementById('app');
-  raiz.classList.toggle('modo-estudio', ctx.modoEstudio);
-  raiz.innerHTML = `<main class="app__contenido" id="contenido" tabindex="-1">${vista.render(ctx)}</main>${navAlumno(vista.nav, { taller: ctx.tallerVisible })}`;
-  document.title = `Violingo · ${r.pantalla === 'inicio' ? 'Inicio' : r.pantalla[0].toUpperCase() + r.pantalla.slice(1)}`;
+  document.body.dataset.perfil = r.perfil;
+  let ctx = ctxAlumno;
+  if (r.perfil === 'docente') {
+    ctx = contextoDocente(app, r);
+    raiz.className = 'app app--docente';
+    raiz.innerHTML = `<div class="docente">${navDocente(ctx, vista.nav || r.pantalla)}<main class="docente__contenido" id="contenido" tabindex="-1">${vista.render(ctx)}</main></div>`;
+  } else {
+    raiz.className = r.perfil === 'familia' ? 'app app--familia' : 'app';
+    raiz.classList.toggle('modo-estudio', r.perfil === 'alumno' && ctx.modoEstudio);
+    const contenido = r.perfil === 'familia' ? `${cabeceraFamilia(ctx, r)}${vista.render(ctx)}` : vista.render(ctx);
+    raiz.innerHTML = `<main class="app__contenido" id="contenido" tabindex="-1">${contenido}</main>${navAlumno(r.perfil === 'alumno' ? vista.nav : null, { taller: ctx.tallerVisible })}`;
+  }
+  document.title = `Violingo · ${vista.titulo}`;
   vista.montar?.(ctx, raiz);
 }
 
+// Repinta sin perder la posición, el foco ni los desplegables abiertos (los que tienen data-clave).
 function repintarConservandoScroll() {
   const y = window.scrollY;
+  const activo = document.activeElement?.id;
+  const abiertos = new Set([...document.querySelectorAll('#app details[data-clave][open]')].map((d) => d.dataset.clave));
   pintar();
+  for (const d of document.querySelectorAll('#app details[data-clave]')) if (abiertos.has(d.dataset.clave)) d.open = true;
   window.scrollTo(0, y);
+  if (app.ui.abrir) {
+    const d = document.querySelector(`#app details[data-clave="${CSS.escape(app.ui.abrir)}"]`);
+    for (let x = d; x; x = x.parentElement?.closest('details')) x.open = true;
+    d?.scrollIntoView({ block: 'center' });
+    app.ui.abrir = null;
+  }
+  if (activo) document.getElementById(activo)?.focus?.({ preventScroll: true });
 }
 
-// ---------- Acciones ----------
+// ---------- Acciones del alumno ----------
 
 function registroSemana(ctx) {
   const a = alumno();
@@ -325,7 +407,7 @@ const ACCIONES = {
     const texto = document.getElementById('propuesta-texto')?.value.trim();
     if (!texto) return false;
     const ctx = construirContexto(app, ruta());
-    alumno().propuestas.push({ tipo: 'mision', semana: ctx.semana?.clave, texto, fecha: ctx.hoy });
+    alumno().propuestas.push({ id: idNuevo('prop'), tipo: 'mision', semana: ctx.semana?.clave, texto, fecha: ctx.hoy, estado: 'pendiente' });
     cerrarDialogo();
     aviso('Propuesta enviada a tu docente.');
   },
@@ -341,6 +423,10 @@ const ACCIONES = {
     const precio = ctx.p.taller[obj.clase] ?? 10;
     if (ctx.colofonia.saldo < precio) {
       aviso('Todavía no tienes colofonia suficiente.');
+      return false;
+    }
+    if (obj.clase === 'comodin' && (a.comodines?.stock || 0) >= ctx.p.taller.comodinesMax) {
+      aviso(`Ya tienes ${ctx.p.taller.comodinesMax} comodines, el máximo que se puede guardar.`);
       return false;
     }
     a.compras.push({ id: obj.id, precio, fecha: ctx.hoy });
@@ -380,7 +466,7 @@ const ACCIONES = {
     const texto = (app.ui.borradores.reto || '').trim();
     if (!texto) return false;
     const ctx = construirContexto(app, ruta());
-    alumno().propuestas.push({ tipo: 'reto', texto, fecha: ctx.hoy });
+    alumno().propuestas.push({ id: idNuevo('prop'), tipo: 'reto', texto, fecha: ctx.hoy, estado: 'pendiente' });
     app.ui.borradores.reto = '';
     aviso('Propuesta enviada. ¡Gracias!');
   },
@@ -406,6 +492,11 @@ const ACCIONES = {
     location.reload();
     return false;
   },
+  // ---------- Barra de demostración ----------
+  'demo-perfil'(el) {
+    location.hash = el.dataset.href;
+    return false;
+  },
   'demo-estudio'() {
     const a = alumno();
     a.ajustes.modoEstudio = !a.ajustes.modoEstudio;
@@ -413,16 +504,15 @@ const ACCIONES = {
   'demo-dia'() { moverFecha(1); },
   'demo-semana'() { moverFecha(7); },
   'demo-reiniciar'() {
-    dialogo(`<h2>¿Reiniciar la demostración?</h2><p class="tenue">Vuelve a la semana 5 del primer trimestre con los datos de ejemplo.</p>
+    dialogo(`<h2>¿Reiniciar la demostración?</h2><p class="tenue">Vuelve a la semana 5 del primer trimestre con el grupo de ejemplo. Los cursos que hayas cargado se mantienen.</p>
       <div class="botones"><button type="button" class="boton boton--secundario" data-accion="cerrar-dialogo">Cancelar</button><button type="button" class="boton" data-accion="confirmar-reinicio">Reiniciar</button></div>`);
     return false;
   },
   'confirmar-reinicio'() {
-    const a = alumno();
-    const curso = app.cursos[a.curso];
-    const nuevo = crearEstadoDemo(curso, { codigo: a.codigo });
-    app.estado.alumnos[a.codigo] = nuevo.alumnos[a.codigo];
-    app.estado.desfaseMs = nuevo.desfaseMs;
+    const activo = app.estado.alumnoActivo;
+    app.estado = crearEstadoDemo(Object.values(app.cursos), { activo });
+    app.ui = { ...app.ui, valorar: {}, pausa: {}, param: {}, borradores: {} };
+    app.avisados.clear();
     cerrarDialogo();
     mantenimiento({ silencioso: true });
     aviso('Demostración reiniciada.');
@@ -451,6 +541,30 @@ function moverFecha(dias) {
   mantenimiento();
   const d = ahoraDe(app.estado);
   aviso(`Fecha simulada: <b>${d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</b>.`);
+}
+
+// Carga un archivo de curso: lo guarda en este navegador y, en la demostración, le crea un grupo ficticio.
+async function cargarArchivoCurso(archivo) {
+  let curso;
+  try {
+    curso = JSON.parse(await archivo.text());
+  } catch {
+    aviso('El archivo no es un JSON válido.');
+    return false;
+  }
+  const errores = validarCurso(curso);
+  if (errores.length) {
+    aviso(errores.join(' '));
+    return false;
+  }
+  if (!guardarCurso(curso)) aviso('No se ha podido guardar el curso en este navegador.');
+  app.cursos[curso.id] = curso;
+  prepararEstado(app.estado, { [curso.id]: curso });
+  const codigo = codigoPrincipal(curso);
+  if (app.estado.alumnos[codigo]) app.estado.alumnoActivo = codigo;
+  revisarLogros({ silencioso: true });
+  aviso(`Curso «${esc(curso.nombre || curso.id)}» cargado. Alumno de demostración: <b>${esc(codigo)}</b>.`);
+  return true;
 }
 
 const CAMBIOS = {
@@ -484,9 +598,9 @@ const CAMBIOS = {
     alumno().ajustes.ocultarTaller = el.checked;
   },
   'alumno-activo'(el) {
+    if (!app.estado.alumnos[el.value]) return false;
     app.estado.alumnoActivo = el.value;
-    const curso = app.cursos[alumno().curso];
-    app.estado.desfaseMs = fechaDemo(curso).getTime() - Date.now();
+    app.avisados.clear();
   },
   'demo-tipo'(el) {
     const a = alumno();
@@ -505,32 +619,23 @@ const CAMBIOS = {
   async 'archivo-curso'(el) {
     const archivo = el.files?.[0];
     if (!archivo) return false;
-    let curso;
-    try {
-      curso = JSON.parse(await archivo.text());
-    } catch {
-      aviso('El archivo no es un JSON válido.');
-      return false;
-    }
-    const errores = validarCurso(curso);
-    if (errores.length) {
-      aviso(errores.join(' '));
-      return false;
-    }
-    if (!guardarCurso(curso)) aviso('No se ha podido guardar el curso en este navegador.');
-    app.cursos[curso.id] = curso;
-    const datos = curso.alumnoDemo || {};
-    const codigo = datos.codigo || `${curso.identificacion?.curso || ''}${curso.identificacion?.ensenanza || ''}01`;
-    if (!app.estado.alumnos[codigo]) {
-      const nuevo = crearAlumnoDemo(curso, { ...datos, codigo });
-      app.estado.alumnos[codigo] = nuevo;
-    }
-    app.estado.alumnoActivo = codigo;
-    app.estado.desfaseMs = fechaDemo(curso).getTime() - Date.now();
-    revisarLogros({ silencioso: true });
-    aviso(`Curso «${esc(curso.nombre || curso.id)}» cargado. Alumno de demostración: <b>${esc(codigo)}</b>.`);
+    return (await cargarArchivoCurso(archivo)) ? undefined : false;
   },
 };
+
+// ---------- Acciones de la familia, del docente y de los cursos ----------
+
+const api = {
+  app, alumno, guardar, aviso, dialogo, cerrarDialogo, ruta, idNuevo, descargar, alternar, cargarArchivoCurso,
+  contexto: () => construirContexto(app, ruta()),
+  contextoDocente: () => contextoDocente(app, ruta()),
+  ahora: () => ahoraDe(app.estado),
+  repintar: () => repintarConservandoScroll(),
+};
+for (const modulo of [accionesFamilia(api), accionesDocente(api), accionesCursos(api)]) {
+  Object.assign(ACCIONES, modulo.acciones);
+  Object.assign(CAMBIOS, modulo.cambios);
+}
 
 async function ejecutar(fn, el, tipo) {
   const res = await fn(el, tipo);
@@ -557,6 +662,11 @@ function enlazarEventos() {
     const esTexto = el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'file'].includes(el.type));
     if (esTexto) {
       // Los campos de texto se guardan sin repintar, para no perder el foco.
+      // Con data-repintar, al terminar de escribir (change) se repinta para actualizar los cálculos.
+      if (tipo === 'change' && 'repintar' in el.dataset) {
+        ejecutar(fn, el, tipo);
+        return;
+      }
       fn(el, tipo);
       actualizarEnvio();
       return;
@@ -571,6 +681,8 @@ function enlazarEventos() {
   document.addEventListener('change', alCambiar('change'));
   window.addEventListener('hashchange', () => {
     cerrarDialogo();
+    if (ruta().perfil === 'alumno') revisarLogros();
+    guardar();
     pintar();
     window.scrollTo(0, 0);
     document.getElementById('contenido')?.focus?.({ preventScroll: true });
@@ -611,6 +723,7 @@ function tic() {
   if (a.activa.enPausa) return;
   const ms = msActivos(a.activa, ahora);
   document.querySelectorAll('[data-reloj]').forEach((el) => { el.textContent = relojTexto(ms); });
+  if (ruta().perfil !== 'alumno') return;
   const ctx = construirContexto(app, ruta());
   const p = ctx.p;
   const clave = a.activa.inicio;
@@ -654,15 +767,16 @@ async function arrancar() {
   app.cursos = { [ejemplo.id]: ejemplo, ...cursosGuardados() };
   app.estado = cargarEstado();
   if (!app.estado || !app.cursos[app.estado.alumnos?.[app.estado.alumnoActivo]?.curso]) {
-    app.estado = crearEstadoDemo(ejemplo);
+    app.estado = crearEstadoDemo(Object.values(app.cursos));
     mantenimiento({ silencioso: true });
   } else {
+    prepararEstado(app.estado, app.cursos);
     mantenimiento();
   }
   enlazarEventos();
   pintar();
   setInterval(tic, 1000);
-  setInterval(() => { mantenimiento({ silencioso: true }); }, 60000);
+  setInterval(() => { mantenimiento({ silencioso: true, logros: false }); }, 60000);
 }
 
 arrancar();

@@ -66,6 +66,23 @@ export function navAlumno(activa, { taller = true } = {}) {
     `<a href="#/alumno/${id}" ${activa === id ? 'aria-current="page"' : ''}>${iconoNav(id)}<span>${texto}</span></a>`).join('')}</nav>`;
 }
 
+// Tira de los siete días de una semana con los minutos de cada día (familia y docente).
+export function tiraSemana(resumen, { hoy = '', letra = (d) => d.slice(-2) } = {}) {
+  return `<div class="tira-semana">${resumen.dias.map((d) => {
+    const clases = ['dia'];
+    if (d.cuenta) clases.push('dia--hecho');
+    else if (d.dia === hoy) clases.push('dia--hoy');
+    if (d.enPausa) clases.push('dia--pausa');
+    const doble = d.repartido ? '<span class="dia__doble" title="Estudio repartido"></span>' : '';
+    const etiqueta = `${letra(d.dia)}: ${d.enPausa ? 'en pausa' : `${d.minutos} minutos${d.cuenta ? ', día de estudio' : ''}${d.superaTope ? ', por encima del tope' : ''}`}`;
+    return `<span class="tira-semana__dia" aria-label="${esc(etiqueta)}"><span class="${clases.join(' ')}">${esc(letra(d.dia))}${doble}</span><span class="tira-semana__min ${d.superaTope ? 'tira-semana__min--tope' : ''}">${d.enPausa ? 'pausa' : d.minutos || '·'}</span></span>`;
+  }).join('')}</div>`;
+}
+
+export function chip(texto, tono = '') {
+  return `<span class="chip ${tono ? `chip--${tono}` : ''}">${esc(texto)}</span>`;
+}
+
 export function minutosTexto(min) {
   if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);

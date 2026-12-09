@@ -2,7 +2,7 @@
 import { esc, barra, segmentos, minutosTexto, cabecera } from '../../ui/componentes.js';
 import { emblemaRango, iconoInsignia } from '../../ui/iconos.js';
 import { criterio } from '../../contexto.js';
-import { letraDia, sumarDias } from '../../engine/fechas.js';
+import { letraDia, sumarDias, fechaCorta } from '../../engine/fechas.js';
 import { diaEnPausa } from '../../engine/calendario.js';
 
 function progresoReto(ctx) {
@@ -137,7 +137,9 @@ export function vistaInicio(ctx) {
   const iniciales = ctx.alumno.codigo.slice(0, 2);
   const principal = TARJETAS[ctx.tipos.principal] || TARJETAS.triunfador;
   const segunda = TARJETAS[ctx.tipos.segundo];
+  const pausa = (ctx.alumno.pausas || []).find((p) => diaEnPausa(ctx.hoy, [p]));
   return `${cabecera({ titulo, sub, derecha: `<a class="avatar" href="#/alumno/ajustes" aria-label="Ajustes y perfil">${esc(iniciales)}</a>` })}
+    ${pausa ? `<section class="tarjeta tarjeta--aviso"><b>Modo pausa hasta el ${fechaCorta(pausa.hasta)}</b><span class="pequeno">Tu racha está congelada y estas semanas no cuentan para el rango. ¡Cuídate!</span></section>` : ''}
     ${principal(ctx)}
     ${tarjetaMision(ctx)}
     ${segunda && ctx.tipos.segundo !== ctx.tipos.principal ? segunda(ctx) : ''}

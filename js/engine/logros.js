@@ -37,7 +37,7 @@ export function insigniasAutomaticas({ curso, alumno, p, hoy }) {
   const lista = p.constancia.umbralesSemanas.map((u) => ({
     id: `constancia-${u}`, tipo: 'constancia', icono: 'constancia', meta: u, actual: Math.min(semanas, u),
     nombre: NOMBRES_CONSTANCIA[u] || `${u} semanas constantes`,
-    descripcion: `${u} semanas con al menos cuatro días de estudio`, obtenida: semanas >= u,
+    descripcion: `${u} semanas con al menos ${p.constancia.diasMinimos} días de estudio`, obtenida: semanas >= u,
   }));
   for (const u of p.repartido.umbralesDias) {
     lista.push({

@@ -64,6 +64,7 @@ export function vistaTemporada(ctx) {
       <button type="button" class="boton ${participa ? 'boton--secundario' : ''}" data-accion="participar-reto" ${participa ? 'disabled' : ''}>${participa ? 'Ya participas' : 'Participar'}</button></section>` : ''}
     ${t.desafio ? `<section class="tarjeta"><div class="etiqueta">Desafío voluntario</div><p>${esc(t.desafio)}</p><p class="pequeno tenue">Voluntario y sin clasificación pública.</p>
       <button type="button" class="boton boton--secundario" data-accion="participar-desafio" ${retoSemana ? 'disabled' : ''}>${retoSemana ? 'Esta semana ya has participado' : 'Participar esta semana'}</button></section>` : ''}
+    ${(t.desafiosAlumnado || []).length ? `<section class="tarjeta"><div class="etiqueta">Retos que ha propuesto el grupo</div><ul class="lista-limpia pequeno">${t.desafiosAlumnado.map((d) => `<li>«${esc(d.texto)}»</li>`).join('')}</ul><p class="pequeno tenue">Los ha aprobado tu docente para esta temporada.</p></section>` : ''}
     ${t.secundarias?.length ? `<section class="tarjeta"><div class="etiqueta">Misiones secundarias</div>
       ${t.secundarias.map((s, i) => `<button type="button" class="chip" style="text-align:left;border-radius:12px;padding:10px 12px" data-accion="secundaria" data-id="${i}" aria-pressed="${elegidas.includes(i)}">${esc(s)}</button>`).join('')}</section>` : ''}
     <section class="tarjeta tarjeta--punteada"><div class="etiqueta">Propón un reto</div>
@@ -113,6 +114,10 @@ export function vistaAjustes(ctx) {
     <section class="tarjeta"><div class="etiqueta">Tu tipo de jugador (Hexad)</div>
       ${orden.map((t, i) => `<div class="pila" style="gap:4px"><div class="fila pequeno"><span>${i === 0 ? '<b>' : ''}${esc(t.nombre)}${i === 0 ? '</b> · ordena tu inicio' : i === 1 ? ' · añade una tarjeta' : ''}</span><span class="tenue">${t.puntos.toFixed(1)}</span></div>${barra((t.puntos / max) * 100, { etiqueta: t.nombre })}</div>`).join('')}
       <p class="pequeno tenue">En la prueba real, el tipo sale del cuestionario Hexad. Todos los elementos están disponibles para todo el alumnado.</p>
+    </section>
+    <section class="tarjeta tarjeta--familia"><div class="etiqueta etiqueta--ambar">Para la familia</div>
+      <p class="pequeno">La familia usa esta misma aplicación: puede leer el resumen de cada semana, escuchar la grabación y activar el modo pausa.</p>
+      <div class="botones"><a class="boton boton--ambar" href="#/familia/resumen">Resumen semanal</a><a class="boton boton--secundario boton--ambar-borde" href="#/familia/pausa">Modo pausa</a></div>
     </section>
     <section class="tarjeta"><div class="etiqueta">Cursos y alumnado de demostración</div>
       ${alumnos.length > 1 ? `<div class="campo"><label for="alumno-activo">Alumno activo</label><select id="alumno-activo" data-cambio="alumno-activo">${alumnos.map((x) => `<option value="${esc(x.codigo)}" ${x.codigo === a.codigo ? 'selected' : ''}>${esc(x.codigo)} · ${esc(ctx.app.cursos[x.curso]?.nombre || x.curso)}</option>`).join('')}</select></div>` : ''}
