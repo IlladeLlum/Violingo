@@ -573,7 +573,7 @@ function enlazarEventos() {
     cerrarDialogo();
     pintar();
     window.scrollTo(0, 0);
-    document.getElementById('contenido')?.focus?.();
+    document.getElementById('contenido')?.focus?.({ preventScroll: true });
   });
 }
 
