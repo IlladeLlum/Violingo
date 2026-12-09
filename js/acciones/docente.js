@@ -258,6 +258,11 @@ export function accionesDocente(api) {
       } else api.aviso('Propuesta archivada.');
     },
 
+    // ---------- Programación ----------
+    'prog-trimestre'(el) { ui.prog = { ...(ui.prog || {}), trimestre: el.dataset.valor }; },
+    'prog-tipo'(el) { ui.prog = { ...(ui.prog || {}), tipo: el.dataset.valor }; },
+    'prog-idioma'(el) { ui.prog = { ...(ui.prog || {}), idioma: el.dataset.valor }; },
+
     // ---------- Datos ----------
     'exportar-valoraciones'(el) {
       const curso = app.cursos[el.dataset.curso];
@@ -283,6 +288,13 @@ export function accionesDocente(api) {
   const cambios = {
     'filtro-curso'(el) { ui.filtroCurso = el.value; },
     'curso-temporadas'(el) { ui.cursoTemporadas = el.value; },
+    'curso-programacion'(el) {
+      ui.cursoProgramacion = el.value;
+      if (/^#\/docente\/programacion\/mapa\/./.test(location.hash)) {
+        location.hash = '#/docente/programacion/mapa';
+        return false;
+      }
+    },
     'datos-campo'(el) { ui.datos = { ...(ui.datos || {}), [el.dataset.campo]: el.value }; },
     'val-comentario'(el) {
       borradorValoracion(el.dataset.clave).comentario = el.value;

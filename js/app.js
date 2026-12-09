@@ -19,7 +19,8 @@ import { vistaEstudiar } from './views/alumno/estudiar.js';
 import { vistaProgreso, vistaLiga } from './views/alumno/progreso.js';
 import { vistaTaller, vistaTemporada, vistaItinerario, vistaAjustes, objetosDisponibles } from './views/alumno/extras.js';
 import { cabeceraFamilia, vistaResumenFamilia, montarResumenFamilia, vistaPausa, vistaConfirmar } from './views/familia/familia.js';
-import { navDocente, vistaProgramacion } from './views/docente/comun.js';
+import { navDocente } from './views/docente/comun.js';
+import { vistaProgramacion, montarProgramacion } from './views/docente/programacion.js';
 import { vistaGrupo, vistaAlertas, vistaDatos } from './views/docente/grupo.js';
 import { vistaValorar, montarValorar } from './views/docente/valorar.js';
 import { vistaMisiones } from './views/docente/misiones.js';
@@ -56,7 +57,7 @@ const VISTAS = {
     misiones: { render: vistaMisiones, titulo: 'Pactar la misión' },
     valorar: { render: vistaValorar, montar: montarValorar, titulo: 'Validar y valorar' },
     temporadas: { render: vistaTemporadasDocente, titulo: 'Temporadas y retos' },
-    programacion: { render: vistaProgramacion, titulo: 'Programación' },
+    programacion: { render: vistaProgramacion, montar: montarProgramacion, titulo: 'Programación' },
     cursos: { render: vistaCursos, titulo: 'Cursos' },
     parametros: { render: vistaParametros, titulo: 'Parámetros' },
     datos: { render: vistaDatos, titulo: 'Datos' },

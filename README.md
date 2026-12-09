@@ -12,7 +12,7 @@ Violingo: prototipo de un sistema gamificado para el estudio del violín, con mi
 | 2 | Mapa de pantallas | Hecho |
 | 3 | Motor general y vista del alumno | Hecho |
 | 4 | Vistas de la familia y del docente, editor de cursos y panel de parámetros | Hecho |
-| 5 | Curso de 3.º de EP (archivo privado) y vista de estudio de la programación | Pendiente |
+| 5 | Curso de 3.º de EP (archivo privado) y vista de estudio de la programación | Hecho |
 | 6 | Modo de prueba real, simulador, revisión y guía | Pendiente |
 
 ## Qué incluye
@@ -25,11 +25,13 @@ Violingo: prototipo de un sistema gamificado para el estudio del violín, con mi
 - **Vista del docente** (`js/views/docente/`): panel del grupo, alertas con notas de la conversación, validar y valorar con el banco de comentarios, pactar la misión desde el banco del curso con la cobertura de la rúbrica, ficha de cada alumno (evaluación trimestral con equivalencia orientativa de 1 a 10 opcional, insignias, mínimos y exenciones, ajustes), temporadas y retos, y datos (CSV para Idoceo y hojas de cálculo, copia de seguridad).
 - **Editor de cursos:** los once elementos de la plantilla, con formularios y un modo JSON avanzado; cargar, exportar, duplicar y crear cursos, y avisos de coherencia.
 - **Panel de parámetros:** puntos y rangos, tiempo, taller, insignias y alertas, por curso y, los de tiempo, por alumno.
+- **Vista de estudio de la programación** (`js/views/docente/programacion.js`): mapa de las unidades didácticas por trimestres con la ficha completa de cada una, relaciones entre objetivos, criterios de evaluación, criterios de calificación, instrumentos y UD, rúbrica, competencias, mínimos y repertorio. Muestra los textos en el idioma original del archivo del curso.
+- **Avisos de coherencia** (`js/engine/coherencia.js`): comparan las fichas de las UD con la tabla de relaciones y la de competencias, y detectan criterios u objetivos que no trabaja ninguna UD, códigos que no existen, pesos de la rúbrica que no cuadran y criterios que no valora ninguna misión del banco.
 - **Curso de ejemplo ficticio** (`data/curso-ejemplo.json`) con un grupo de seis alumnos inventados para la demostración.
 
 ## Cursos privados
 
-Cada curso es un archivo JSON con los once elementos de la plantilla. Los cursos basados en programaciones reales **no se suben a este repositorio**: se cargan desde *Ajustes → Cargar un archivo de curso* (o desde *Docente → Cursos*) y se guardan solo en el navegador de quien los carga. El archivo `.gitignore` excluye `privado/` y `*.privado.json`.
+Cada curso es un archivo JSON con los once elementos de la plantilla y, si se quiere, la programación completa (clave `programacion`) para la vista de estudio. Los cursos basados en programaciones reales **no se suben a este repositorio**: se cargan desde *Ajustes → Cargar un archivo de curso* (o desde *Docente → Cursos*) y se guardan solo en el navegador de quien los carga. El archivo `.gitignore` excluye `privado/` y `*.privado.json`.
 
 ## Privacidad
 

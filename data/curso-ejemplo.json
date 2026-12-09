@@ -237,7 +237,25 @@
       "criterios": [
         "C1"
       ],
-      "contenidos": "Equilibrio, relajación y colocación del instrumento; relación entre postura y sonido."
+      "resumen": "Equilibrio, relajación y colocación del instrumento; relación entre postura y sonido.",
+      "objetivos": [
+        "O.2"
+      ],
+      "criteriosEvaluacion": [
+        "CE.2"
+      ],
+      "competencias": [
+        "CPSAA2"
+      ],
+      "procedimientos": [
+        "P.A.1",
+        "P.A.2"
+      ],
+      "instrumentos": [
+        "I.A.1",
+        "I.A.3"
+      ],
+      "intervenciones": "5-6"
     },
     {
       "id": "UD2",
@@ -252,7 +270,27 @@
         "C7",
         "C8"
       ],
-      "contenidos": "Plan semanal, sesiones cortas y repartidas, tempo lento, fragmentación y autoescucha."
+      "resumen": "Plan semanal, sesiones cortas y repartidas, tempo lento, fragmentación y autoescucha.",
+      "objetivos": [
+        "O.1",
+        "O.5"
+      ],
+      "criteriosEvaluacion": [
+        "CE.1"
+      ],
+      "competencias": [
+        "CPSAA1",
+        "CCL1"
+      ],
+      "procedimientos": [
+        "P.A.1",
+        "P.A.2"
+      ],
+      "instrumentos": [
+        "I.A.1",
+        "I.A.3"
+      ],
+      "intervenciones": "todo el curso"
     },
     {
       "id": "UD3",
@@ -267,7 +305,25 @@
         "C2",
         "C3"
       ],
-      "contenidos": "Escalas y arpegios de tres octavas, cambios hasta la quinta posición y dedo guía."
+      "resumen": "Escalas y arpegios de tres octavas, cambios hasta la quinta posición y dedo guía.",
+      "objetivos": [
+        "O.3"
+      ],
+      "criteriosEvaluacion": [
+        "CE.3"
+      ],
+      "competencias": [
+        "STEM1"
+      ],
+      "procedimientos": [
+        "P.A.1",
+        "P.A.3"
+      ],
+      "instrumentos": [
+        "I.A.1",
+        "I.A.2"
+      ],
+      "intervenciones": "10-12"
     },
     {
       "id": "UD4",
@@ -282,7 +338,25 @@
         "C4",
         "C5"
       ],
-      "contenidos": "Détaché, martelé y staccato; distribución del arco, punto de contacto y vibrato inicial."
+      "resumen": "Détaché, martelé y staccato; distribución del arco, punto de contacto y vibrato inicial.",
+      "objetivos": [
+        "O.3"
+      ],
+      "criteriosEvaluacion": [
+        "CE.3"
+      ],
+      "competencias": [
+        "STEM1"
+      ],
+      "procedimientos": [
+        "P.A.1",
+        "P.A.3"
+      ],
+      "instrumentos": [
+        "I.A.2",
+        "I.A.3"
+      ],
+      "intervenciones": "8-10"
     },
     {
       "id": "UD5",
@@ -297,7 +371,25 @@
         "C5",
         "C6"
       ],
-      "contenidos": "Una obra por trimestre: Barroco, Clasicismo y Romanticismo; fraseo, estilo y actuación en público."
+      "resumen": "Una obra por trimestre: Barroco, Clasicismo y Romanticismo; fraseo, estilo y actuación en público.",
+      "objetivos": [
+        "O.4"
+      ],
+      "criteriosEvaluacion": [
+        "CE.4"
+      ],
+      "competencias": [
+        "CCEC1"
+      ],
+      "procedimientos": [
+        "P.A.1",
+        "P.A.3"
+      ],
+      "instrumentos": [
+        "I.A.2",
+        "I.A.3"
+      ],
+      "intervenciones": "una obra por trimestre"
     },
     {
       "id": "UD6",
@@ -311,7 +403,24 @@
       "criterios": [
         "C9"
       ],
-      "contenidos": "Lectura a primera vista con pulso estable e improvisación sobre el repertorio."
+      "resumen": "Lectura a primera vista con pulso estable e improvisación sobre el repertorio.",
+      "objetivos": [
+        "O.5"
+      ],
+      "criteriosEvaluacion": [
+        "CE.5"
+      ],
+      "competencias": [
+        "CCL1"
+      ],
+      "procedimientos": [
+        "P.A.1",
+        "P.A.2"
+      ],
+      "instrumentos": [
+        "I.A.1"
+      ],
+      "intervenciones": "5-6"
     }
   ],
   "insignias": [
@@ -1182,5 +1291,329 @@
         "de-memoria"
       ]
     }
-  ]
+  ],
+  "programacion": {
+    "titulo": "Programación de ejemplo (ficticia)",
+    "idioma": "es",
+    "tablas": {
+      "relaciones": "tabla de relaciones",
+      "competencias": "tabla de competencias"
+    },
+    "objetivos": [
+      {
+        "id": "O.1",
+        "texto": "Estudiar con regularidad y organizar el trabajo personal con el instrumento."
+      },
+      {
+        "id": "O.2",
+        "texto": "Mantener una postura equilibrada, sin tensiones, que permita tocar con libertad."
+      },
+      {
+        "id": "O.3",
+        "texto": "Desarrollar la técnica de la mano izquierda y del arco para tocar con seguridad."
+      },
+      {
+        "id": "O.4",
+        "texto": "Cuidar la calidad del sonido y el fraseo, de acuerdo con el estilo de cada obra."
+      },
+      {
+        "id": "O.5",
+        "texto": "Leer a primera vista, improvisar y valorar la propia interpretación."
+      },
+      {
+        "id": "O.6",
+        "texto": "Tocar en público con seguridad y capacidad comunicativa."
+      }
+    ],
+    "criteriosEvaluacion": [
+      {
+        "id": "CE.1",
+        "texto": "Demostrar un hábito de estudio regular y eficaz."
+      },
+      {
+        "id": "CE.2",
+        "texto": "Mantener una postura equilibrada y funcional al tocar."
+      },
+      {
+        "id": "CE.3",
+        "texto": "Dominar progresivamente los recursos técnicos del curso."
+      },
+      {
+        "id": "CE.4",
+        "texto": "Interpretar con un sonido de calidad y un fraseo adecuado al estilo."
+      },
+      {
+        "id": "CE.5",
+        "texto": "Resolver la lectura a primera vista, improvisar y analizar la propia interpretación."
+      },
+      {
+        "id": "CE.6",
+        "texto": "Interpretar en público con autocontrol."
+      }
+    ],
+    "bloquesContenido": [
+      {
+        "id": "C.1",
+        "nombre": "Cuerpo y postura",
+        "contenidos": [
+          "Equilibrio",
+          "Relajación",
+          "Colocación del instrumento y del arco"
+        ]
+      },
+      {
+        "id": "C.2",
+        "nombre": "Técnica",
+        "contenidos": [
+          "Escalas y arpegios",
+          "Posiciones",
+          "Golpes de arco"
+        ]
+      },
+      {
+        "id": "C.3",
+        "nombre": "Sonido e interpretación",
+        "contenidos": [
+          "Calidad del sonido",
+          "Fraseo",
+          "Estilo"
+        ]
+      },
+      {
+        "id": "C.4",
+        "nombre": "Estudio y autonomía",
+        "contenidos": [
+          "Plan de estudio",
+          "Grabaciones",
+          "Autoevaluación"
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "objetivo": "O.1",
+        "bloques": [
+          "C.4"
+        ],
+        "criterios": [
+          "CE.1"
+        ],
+        "calificacion": [
+          "C7"
+        ],
+        "calificacionTexto": "C7 (10 %)",
+        "instrumentos": [
+          "I.A.1",
+          "I.A.3"
+        ],
+        "uds": [
+          "UD2"
+        ],
+        "temporalizacion": "Todo el curso"
+      },
+      {
+        "objetivo": "O.2",
+        "bloques": [
+          "C.1"
+        ],
+        "criterios": [
+          "CE.2"
+        ],
+        "calificacion": [
+          "C1"
+        ],
+        "calificacionTexto": "C1 (10 %)",
+        "instrumentos": [
+          "I.A.1"
+        ],
+        "uds": [
+          "UD1"
+        ],
+        "temporalizacion": "Todo el curso"
+      },
+      {
+        "objetivo": "O.3",
+        "bloques": [
+          "C.2"
+        ],
+        "criterios": [
+          "CE.3"
+        ],
+        "calificacion": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "calificacionTexto": "C2, C3 y C4 (35 %)",
+        "instrumentos": [
+          "I.A.2",
+          "I.A.3"
+        ],
+        "uds": [
+          "UD3",
+          "UD4"
+        ],
+        "temporalizacion": "Los tres trimestres"
+      },
+      {
+        "objetivo": "O.4",
+        "bloques": [
+          "C.3"
+        ],
+        "criterios": [
+          "CE.4"
+        ],
+        "calificacion": [
+          "C5",
+          "C6"
+        ],
+        "calificacionTexto": "C5 y C6 (30 %)",
+        "instrumentos": [
+          "I.A.2",
+          "I.A.3"
+        ],
+        "uds": [
+          "UD4",
+          "UD5"
+        ],
+        "temporalizacion": "Los tres trimestres"
+      },
+      {
+        "objetivo": "O.5",
+        "bloques": [
+          "C.3",
+          "C.4"
+        ],
+        "criterios": [
+          "CE.5"
+        ],
+        "calificacion": [
+          "C8",
+          "C9"
+        ],
+        "calificacionTexto": "C8 y C9 (15 %)",
+        "instrumentos": [
+          "I.A.1",
+          "I.A.3"
+        ],
+        "uds": [
+          "UD2",
+          "UD6"
+        ],
+        "temporalizacion": "Todo el curso"
+      },
+      {
+        "objetivo": "O.6",
+        "bloques": [
+          "C.3"
+        ],
+        "criterios": [
+          "CE.6"
+        ],
+        "calificacion": [
+          "C6"
+        ],
+        "calificacionTexto": "C6",
+        "instrumentos": [
+          "I.A.3"
+        ],
+        "uds": [
+          "UD5"
+        ],
+        "temporalizacion": "Audiciones"
+      }
+    ],
+    "competencias": [
+      {
+        "id": "CCL",
+        "nombre": "Comunicación lingüística",
+        "uds": [
+          "UD2",
+          "UD6"
+        ],
+        "descriptores": [
+          {
+            "id": "CCL1",
+            "texto": "Usa el vocabulario técnico para hablar de su interpretación."
+          }
+        ]
+      },
+      {
+        "id": "STEM",
+        "nombre": "Matemática, ciencia, tecnología e ingeniería",
+        "uds": [
+          "UD3",
+          "UD4"
+        ],
+        "descriptores": [
+          {
+            "id": "STEM1",
+            "texto": "Controla el pulso y las proporciones rítmicas."
+          }
+        ]
+      },
+      {
+        "id": "CPSAA",
+        "nombre": "Personal, social y de aprender a aprender",
+        "uds": [
+          "UD1",
+          "UD2"
+        ],
+        "descriptores": [
+          {
+            "id": "CPSAA1",
+            "texto": "Planifica y revisa su propio estudio."
+          },
+          {
+            "id": "CPSAA2",
+            "texto": "Cuida el cuerpo mientras toca."
+          }
+        ]
+      },
+      {
+        "id": "CCEC",
+        "nombre": "Conciencia y expresión culturales",
+        "uds": [
+          "UD5"
+        ],
+        "descriptores": [
+          {
+            "id": "CCEC1",
+            "texto": "Reconoce los rasgos de estilo de cada época."
+          }
+        ]
+      }
+    ],
+    "procedimientos": [
+      {
+        "id": "P.A.1",
+        "nombre": "Evaluación continua",
+        "texto": "Seguimiento semanal del trabajo en clase y en casa."
+      },
+      {
+        "id": "P.A.2",
+        "nombre": "Observación sistemática",
+        "texto": "Observación de la clase y del registro de estudio."
+      },
+      {
+        "id": "P.A.3",
+        "nombre": "Audiciones y controles",
+        "texto": "Una audición y un control técnico por trimestre."
+      }
+    ],
+    "instrumentos": [
+      {
+        "id": "I.A.1",
+        "texto": "Cuaderno del profesor."
+      },
+      {
+        "id": "I.A.2",
+        "texto": "Rúbrica del curso."
+      },
+      {
+        "id": "I.A.3",
+        "texto": "Grabaciones del proceso y de las audiciones."
+      }
+    ]
+  }
 }

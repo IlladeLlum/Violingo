@@ -129,11 +129,17 @@ function botonAnadir(curso, ruta, plantilla, texto, extra = '') {
   return `<button type="button" class="boton boton--secundario boton--teal-borde boton--mini" data-accion="curso-anadir" ${attrs(curso, ruta, `data-plantilla="${plantilla}" ${extra}`)}>${esc(texto)}</button>`;
 }
 
+const ETIQUETAS = {
+  objetivos: 'Objetivos', criteriosEvaluacion: 'Criterios de evaluación', competencias: 'Competencias', procedimientos: 'Procedimientos de evaluación',
+  instrumentos: 'Instrumentos de evaluación', intervenciones: 'Intervenciones', resumen: 'Resumen de los contenidos', contenidos: 'Contenidos',
+  obra: 'Obra', alternativas: 'Alternativas', estudios: 'Estudios', escalas: 'Escalas', arco: 'Arco', dobles: 'Dobles cuerdas',
+};
+
 // Campos genéricos para claves que el formulario no conoce: textos, listas de textos y, si no, JSON.
 function camposGenericos(curso, base, objeto, omitir) {
   return Object.entries(objeto || {}).filter(([k]) => !omitir.includes(k)).map(([k, v]) => {
     const ruta = `${base}.${k}`;
-    const etiqueta = k.replace(/([A-Z])/g, ' $1').replace(/^./, (x) => x.toUpperCase());
+    const etiqueta = ETIQUETAS[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, (x) => x.toUpperCase());
     if (typeof v === 'string') return campoTexto(curso, ruta, etiqueta, v, { largo: v.length > 60 || k === 'contenidos' });
     if (typeof v === 'number') return campoTexto(curso, ruta, etiqueta, v, { tipo: 'number' });
     if (Array.isArray(v) && v.every((x) => typeof x === 'string')) return campoLineas(curso, ruta, etiqueta, v);
@@ -189,7 +195,8 @@ function formUds(curso) {
       <div class="rejilla-2">${campoTexto(curso, `uds.${i}.titulo`, 'Título', u.titulo)}${campoTexto(curso, `uds.${i}.tipo`, 'Tipo', u.tipo)}</div>
       <div class="rejilla-3">${ts.map((t) => campoSelect(curso, `uds.${i}.trimestres.${t.id}`, t.nombre, u.trimestres?.[t.id] || '', [['', '—'], ['principal', 'Principal'], ['seguimiento', 'Seguimiento']])).join('')}</div>
       ${Array.isArray(u.criterios) ? checks(curso, `uds.${i}.criterios`, 'Criterios de la rúbrica', criterios, u.criterios) : ''}
-      ${camposGenericos(curso, `uds.${i}`, u, ['id', 'titulo', 'tipo', 'trimestres', 'criterios'])}
+      ${camposGenericos(curso, `uds.${i}`, u, ['id', 'titulo', 'tipo', 'trimestres', 'criterios', 'original'])}
+      ${u.original ? `<p class="pequeno tenue">El texto completo de la ficha se consulta en <a href="#/docente/programacion/mapa/${esc(u.id)}">Programación</a>.</p>` : ''}
       ${botonQuitar(curso, 'uds', i, `la ${u.id}`, true)}</details>`).join('')}
     ${botonAnadir(curso, 'uds', 'ud', 'Añadir una UD')}`;
 }

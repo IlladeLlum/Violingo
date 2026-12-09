@@ -56,12 +56,3 @@ export function pestanas(items, activa, { etiqueta = 'Secciones' } = {}) {
   return `<nav class="pestanas" aria-label="${esc(etiqueta)}">${items.map(([href, texto, id]) =>
     `<a href="${href}" ${activa === id ? 'aria-current="page"' : ''}>${esc(texto)}</a>`).join('')}</nav>`;
 }
-
-export function vistaProgramacion() {
-  return `${cabeceraDocente({ titulo: 'Programación', sub: 'Vista de estudio de la programación didáctica' })}
-    <section class="tarjeta tarjeta--punteada">
-      <b>Llega en el paso 5</b>
-      <p class="pequeno">Mapa de trimestres y unidades didácticas, ficha completa de cada UD, relaciones entre objetivos, criterios, rúbrica, competencias y mínimos, y avisos de coherencia.</p>
-      <p class="pequeno">Mientras tanto, el contenido del curso se revisa y se edita en <a href="#/docente/cursos">Cursos</a>.</p>
-    </section>`;
-}
