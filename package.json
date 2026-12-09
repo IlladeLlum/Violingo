@@ -1,7 +1,7 @@
 {
   "name": "violingo",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Prototipo de Violingo. © 2026 Albert Grimalt Oliver. Todos los derechos reservados.",
   "type": "module",
   "license": "UNLICENSED",

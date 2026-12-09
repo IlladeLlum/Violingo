@@ -46,7 +46,7 @@ export function vistaGrupo(ctx) {
 
   return `${cabeceraDocente({
     titulo: 'Grupo', sub,
-    derecha: `${selectorCurso(ctx, { valor: filtro })}${siguiente ? `<a class="boton boton--teal" href="#/docente/misiones">Pactar misiones de la semana ${siguiente}</a>` : ''}`,
+    derecha: `${selectorCurso(ctx, { valor: filtro })}${ctx.estado.modo === 'real' ? '<a class="boton boton--teal" href="#/docente/datos">Cargar resúmenes</a>' : ''}${siguiente ? `<a class="boton ${ctx.estado.modo === 'real' ? 'boton--secundario boton--teal-borde' : 'boton--teal'}" href="#/docente/misiones">Pactar misiones de la semana ${siguiente}</a>` : ''}`,
   })}
     <div class="cifras">
       ${cifra('Alumnos', fichas.length)}
@@ -59,7 +59,7 @@ export function vistaGrupo(ctx) {
         <caption class="oculto-visual">Alumnado, semana en curso</caption>
         <thead><tr><th scope="col">Alumno</th><th scope="col">Curso y edad</th><th scope="col">Tipo de jugador</th><th scope="col" class="num">Días</th><th scope="col" class="num">Minutos</th><th scope="col">Misión</th><th scope="col">Rango</th><th scope="col">Alerta</th></tr></thead>
         <tbody>${filas}</tbody></table></div>
-      <p class="pequeno tenue">Días y minutos de la semana en curso. Pulsa un código para ver la ficha del alumno.</p>
+      <p class="pequeno tenue">Días y minutos de la semana en curso${ctx.estado.modo === 'real' ? ', según el último resumen de cada alumno' : ''}. Pulsa un código para ver la ficha del alumno.</p>
     </section>`;
 }
 
@@ -94,6 +94,23 @@ export function vistaAlertas(ctx) {
     <p class="pequeno tenue">Se revisan las semanas del trimestre en curso, y cada alerta sigue abierta hasta que la marcas como hablada: una semana sin estudio, el tope diario superado tres días, toda la semana anotada de golpe, el estudio entre las 23:00 y las 7:00, dos misiones seguidas «a repetir» con mucho tiempo y las pausas que activa la familia.</p>`;
 }
 
+// Prueba real: el alumno envía su resumen semanal (VLG1) y el docente le devuelve la respuesta (VLR1).
+function tarjetaResumenes(ctx) {
+  const real = ctx.estado.modo === 'real';
+  const alumnos = ctx.fichas.map((f) => f.alumno).filter((a) => real || !a.demo || a.codigo === ctx.estado.alumnoActivo);
+  return `<section class="tarjeta pila ${real ? '' : 'tarjeta--punteada'}">
+    <span class="etiqueta etiqueta--teal">Resúmenes de la prueba real</span>
+    <p class="pequeno">${real ? 'Pega los códigos que te ha enviado el alumnado por Classroom o por correo, o elige los archivos. Se pueden cargar varios a la vez.' : 'En la prueba real no hay cuentas: cada semana el alumno envía un resumen con su código y aquí se carga. En la demostración no hace falta, porque todo está en el mismo navegador.'}</p>
+    <div class="campo"><label for="codigos-resumen">Códigos de resumen (VLG1)</label><textarea id="codigos-resumen" class="codigo" rows="3" placeholder="VLG1-…"></textarea></div>
+    <div class="botones"><button type="button" class="boton boton--teal" data-accion="resumenes-cargar" data-campo="codigos-resumen">Cargar los resúmenes</button></div>
+    <div class="campo"><label for="archivos-resumen">O elige los archivos (.txt)</label><input id="archivos-resumen" type="file" accept=".txt,text/plain" multiple data-cambio="resumenes-archivo"></div>
+    ${alumnos.length ? `<div class="tabla-scroll"><table class="tabla tabla--compacta"><thead><tr><th scope="col">Alumno</th><th scope="col">Último resumen</th><th scope="col"><span class="oculto-visual">Respuesta</span></th></tr></thead><tbody>
+      ${alumnos.map((a) => `<tr><th scope="row"><a href="#/docente/alumno/${esc(a.codigo)}">${esc(a.codigo)}</a></th><td>${a.ultimoResumen ? `trabajo hasta el ${fechaCorta(a.ultimoResumen)}` : '<span class="tenue">ninguno</span>'}</td>
+        <td><a href="#/docente/respuesta/${esc(a.codigo)}">Preparar la respuesta</a></td></tr>`).join('')}
+    </tbody></table></div>` : ''}
+  </section>`;
+}
+
 export function vistaDatos(ctx) {
   const ui = ctx.app.ui.datos || {};
   const cursos = Object.values(ctx.cursos);
@@ -122,10 +139,6 @@ export function vistaDatos(ctx) {
         <button type="button" class="boton boton--secundario boton--teal-borde" data-accion="exportar-copia">Descargar la copia (JSON)</button>
         <div class="campo"><label for="importar-copia">Restaurar una copia</label><input id="importar-copia" type="file" accept="application/json,.json" data-cambio="importar-copia"></div>
       </section>
-      <section class="tarjeta tarjeta--punteada">
-        <span class="etiqueta etiqueta--teal">Resúmenes de la prueba real</span>
-        <p class="pequeno">En la prueba real no hay cuentas: cada semana el alumno envía un resumen con su código y aquí se carga. <b>Llega en el paso 6.</b></p>
-        <button type="button" class="boton boton--secundario" disabled>Importar resúmenes</button>
-      </section>
+      ${tarjetaResumenes(ctx)}
     </div>`;
 }

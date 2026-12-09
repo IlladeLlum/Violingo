@@ -348,7 +348,7 @@ button.chip--boton:hover { background: var(--violeta-claro); }
 .docente__enlaces a, .docente__salir { color: #D7ECE8; text-decoration: none; padding: 8px 10px; border-radius: 10px; font-size: 14px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .docente__enlaces a[aria-current="page"] { background: #1F4A45; color: #FFFFFF; font-weight: 600; }
 .docente__enlaces a:hover, .docente__salir:hover { background: #1A3F3B; color: #FFFFFF; }
-.docente__salir { font-size: 13px; opacity: .85; align-self: flex-start; }
+.docente__salir { font-size: 13px; color: #B9D0CC; align-self: flex-start; }
 .contador { background: #FFD48A; color: #3A2500; border-radius: 999px; font-size: 11.5px; font-weight: 700; padding: 1px 7px; line-height: 1.4; }
 .docente__contenido { flex: 1; min-width: 0; padding: 18px 16px 56px; display: flex; flex-direction: column; gap: 14px; }
 .docente__contenido:focus { outline: none; }
@@ -361,7 +361,7 @@ button.chip--boton:hover { background: var(--violeta-claro); }
   .docente__nav { width: 230px; flex: 0 0 230px; padding: 24px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
   .docente__enlaces { flex-direction: column; overflow: visible; }
   .docente__enlaces a { justify-content: space-between; }
-  .docente__salir { margin-top: auto; }
+  .docente__salir { margin-top: 8px; }
   .docente__contenido { padding: 26px 32px 64px; max-width: 1240px; }
 }
 
@@ -503,6 +503,55 @@ td.acciones-celda a + a { margin-left: 10px; }
 .marca--tabla { color: var(--ambar); font-weight: 700; }
 .marca--ficha { color: #8B5CF6; }
 .leyenda-matriz .marca { margin: 0 2px; }
+
+/* ---------- Paso 6: prueba real, códigos y cuestionario ---------- */
+.docente__modo { color: #B9D0CC; font-size: 12.5px; line-height: 1.35; padding: 8px 10px; white-space: normal; align-self: flex-start; }
+@media (min-width: 960px) { .docente__modo { margin-top: 8px; border-top: 1px solid #24504B; padding-top: 12px; } }
+.opcion--bloque { display: flex; align-items: flex-start; width: 100%; font-weight: 400; }
+.opcion--bloque input { margin-top: 3px; accent-color: var(--violeta); }
+.opcion--bloque:has(input:checked) { border-color: var(--violeta); background: var(--violeta-claro); font-weight: 400; }
+.codigo { box-sizing: border-box; }
+.codigo--salida { min-height: 96px; word-break: break-all; background: var(--fondo); resize: vertical; }
+textarea.codigo:not(.codigo--salida) { min-height: 72px; }
+.codigo-alumno { display: block; font-family: var(--titulos); font-size: 24px; letter-spacing: .04em; color: var(--tinta); }
+.informe li { overflow-wrap: anywhere; }
+@media (max-width: 520px) { .botones--apilar { flex-direction: column; } }
+.hexad-item { min-width: 0; margin: 0; }
+.hexad-item legend { padding: 0; margin-bottom: 10px; font-size: 15px; line-height: 1.4; float: left; width: 100%; }
+.hexad-item legend + * { clear: both; }
+.escala-hexad { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.escala-hexad label { position: relative; display: block; cursor: pointer; }
+.escala-hexad input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.escala-hexad span { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--borde-fuerte); border-radius: 10px; background: #FFFFFF; font-weight: 600; font-variant-numeric: tabular-nums; }
+.escala-hexad input:checked + span { background: var(--violeta); border-color: var(--violeta); color: #FFFFFF; }
+.escala-hexad input:focus-visible + span { outline: 3px solid var(--lila); outline-offset: 2px; }
+.escala-hexad__extremos { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.escala-hexad__extremos span:last-child { text-align: right; }
+
+/* Simulador del trimestre (parámetros) */
+.sim-escenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; align-items: end; }
+.sim-check { align-self: center; }
+.sim-grafica { position: relative; overflow-x: auto; }
+.sim-grafica svg { width: 100%; min-width: 520px; height: auto; display: block; }
+.sim-rejilla { stroke: #E7E7E7; stroke-width: 1; }
+.sim-base { stroke: #C2C2C2; stroke-width: 1; }
+.sim-umbral { stroke: #9AA5B1; stroke-width: 1; stroke-dasharray: 4 4; }
+.sim-pausa { fill: #EEF1F4; }
+.sim-linea { fill: none; stroke: #0D9488; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sim-punto { fill: #0D9488; stroke: #FFFFFF; stroke-width: 2; }
+.sim-texto { fill: #666666; font-size: 11px; font-family: var(--fuente); }
+.sim-num { font-variant-numeric: tabular-nums; }
+.sim-final { fill: #191919; font-weight: 700; font-size: 12px; }
+.sim-etiqueta, .sim-final { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round; }
+.sim-cruz { stroke: #6B7280; stroke-width: 1; pointer-events: none; }
+.sim-zona { fill: transparent; cursor: crosshair; outline: none; }
+.sim-zona:focus-visible { fill: rgba(13, 148, 136, .08); stroke: #0D9488; stroke-width: 1.5; }
+.sim-tooltip { position: absolute; top: 2px; transform: translateX(-50%); background: #FFFFFF; border: 1px solid rgba(11, 11, 11, .10); border-radius: 10px; box-shadow: var(--sombra); padding: 6px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; pointer-events: none; white-space: nowrap; z-index: 2; }
+.sim-tooltip[hidden] { display: none; }
+.sim-tooltip b { font-size: 14px; color: #191919; font-variant-numeric: tabular-nums; }
+.sim-tooltip span { color: #666666; }
+.sim-tabla .fila-pausa > * { color: var(--tenue); background: #F6F7F9; }
+@media (max-width: 600px) { .sim-texto { font-size: 15px; } .sim-final { font-size: 16px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,7 +1,7 @@
 // Alertas para el docente. No restan puntos: abren una conversación con el alumno y, si hace falta, con la familia.
 import { semanasDeTrimestre, semanaEnPausa, trimestreDe } from './calendario.js';
 import { resumenSemana } from './estudio.js';
-import { horaDe, diaISO, diaSemana, fechaCorta, horaMinutos } from './fechas.js';
+import { horaDe, diaISO, diaSemana, fechaCorta, horaMinutos, sumarDias, diasEntre } from './fechas.js';
 import { listaY, numeroTexto } from './texto.js';
 
 const DIAS_SEMANA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
@@ -13,6 +13,7 @@ export const TIPOS_ALERTA = {
   'horas-inusuales': 'Horas inusuales',
   'repetir-seguidas': 'Dos «a repetir»',
   pausa: 'Modo pausa',
+  'sin-resumen': 'Sin resumen semanal',
 };
 
 export function alertasDeSemana({ curso, alumno, p, semana, hoy }) {
@@ -89,9 +90,28 @@ export function alertasDeSemana({ curso, alumno, p, semana, hoy }) {
 
 // Alertas de las semanas del trimestre en curso hasta hoy, con una clave estable para guardar la conversación.
 // Siguen abiertas hasta que el docente las marca como habladas.
-export function alertasRecientes({ curso, alumno, p, hoy }) {
+// Desde el alta del alumno (en la prueba real): las semanas anteriores no cuentan.
+// En el dispositivo del docente (remoto), el trabajo llega con cada resumen: solo se revisan las semanas que el
+// último resumen cubre enteras, y si pasa una semana sin resumen se avisa de eso, no de que no haya estudiado.
+export function alertasRecientes({ curso, alumno, p, hoy, remoto = false }) {
   const t = trimestreDe(curso, hoy);
-  const semanas = semanasDeTrimestre(t).filter((s) => s.inicio <= hoy);
-  return semanas.flatMap((semana) => alertasDeSemana({ curso, alumno, p, semana, hoy })
-    .map((a) => ({ ...a, clave: `${alumno.codigo}|${semana.clave}|${a.id}`, codigo: alumno.codigo })));
+  const hasta = remoto ? alumno.ultimoResumen || '' : hoy;
+  const semanas = semanasDeTrimestre(t).filter((s) => s.inicio <= hoy && (!alumno.alta || s.fin >= alumno.alta));
+  const alertas = semanas
+    .filter((s) => !remoto || s.fin <= hasta)
+    .flatMap((semana) => alertasDeSemana({ curso, alumno, p, semana, hoy: remoto && hasta < hoy ? sumarDias(hasta, 1) : hoy })
+      .map((a) => ({ ...a, clave: `${alumno.codigo}|${semana.clave}|${a.id}`, codigo: alumno.codigo })));
+  const desde = alumno.ultimoResumen || alumno.alta;
+  if (remoto && desde && diasEntre(desde, hoy) >= 7) {
+    const semana = semanas.find((s) => s.inicio <= hoy && hoy <= s.fin) || semanas[semanas.length - 1];
+    if (semana) {
+      alertas.push({
+        id: 'sin-resumen', texto: 'Sin resumen semanal', semana,
+        detalle: alumno.ultimoResumen ? `El último resumen llega hasta el ${fechaCorta(alumno.ultimoResumen)}.` : 'Todavía no ha enviado ningún resumen.',
+        sugerencia: 'Recordarle que lo envíe por Classroom o por el correo del centro.',
+        clave: `${alumno.codigo}|${semana.clave}|sin-resumen`, codigo: alumno.codigo,
+      });
+    }
+  }
+  return alertas;
 }

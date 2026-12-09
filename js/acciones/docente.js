@@ -342,7 +342,11 @@ export function accionesDocente(api) {
       alumnoDe(el.dataset.codigo).edad = edad;
     },
     'alumno-liga'(el) { alumnoDe(el.dataset.codigo).nivelLiga = Number(el.value); },
-    'alumno-hexad'(el) { cambiarTipo(alumnoDe(el.dataset.codigo), el.dataset.orden, el.value); },
+    'alumno-hexad'(el) {
+      const a = alumnoDe(el.dataset.codigo);
+      cambiarTipo(a, el.dataset.orden, el.value);
+      a.hexadOrigen = 'docente';
+    },
     async 'importar-copia'(el) {
       const archivo = el.files?.[0];
       if (!archivo) return false;

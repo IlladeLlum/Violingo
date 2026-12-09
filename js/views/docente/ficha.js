@@ -6,7 +6,7 @@ import { NIVELES_LIGA } from '../../data/liga.js';
 import { evaluacionTrimestre } from '../../engine/evaluacion.js';
 import { resolverParametros, FRANJAS } from '../../engine/parametros.js';
 import { TIPOS_ALERTA } from '../../engine/alertas.js';
-import { letraDia } from '../../engine/fechas.js';
+import { letraDia, fechaCorta } from '../../engine/fechas.js';
 import { decimal } from '../../engine/texto.js';
 import { contextoAlumno, misionDe, ESTADOS_MISION } from '../../contexto.js';
 import { listaPausas, formularioPausa } from '../familia/familia.js';
@@ -24,7 +24,7 @@ function estadoSemana(r = {}, s, hoy) {
 function seccionResumen(ctx, c) {
   const a = c.alumno;
   const t = c.resumenT;
-  const filas = t.semanas.filter((s) => s.empezada || a.semanas?.[s.clave]?.misionPropia).map((s) => {
+  const filas = t.semanas.filter((s) => (s.empezada && !s.antesAlta) || a.semanas?.[s.clave]?.misionPropia).map((s) => {
     const r = a.semanas?.[s.clave] || {};
     const m = misionDe(c.curso, s, r);
     return `<tr ${s.actual ? 'class="fila-actual"' : ''}>
@@ -133,7 +133,10 @@ function seccionAjustes(ctx, c) {
         <div class="campo"><label for="ficha-tipo1">Tipo de jugador</label><select id="ficha-tipo1" data-cambio="alumno-hexad" data-orden="1" data-codigo="${esc(a.codigo)}">${opciones(orden[0].id)}</select></div>
         <div class="campo"><label for="ficha-tipo2">Segundo tipo</label><select id="ficha-tipo2" data-cambio="alumno-hexad" data-orden="2" data-codigo="${esc(a.codigo)}">${opciones(orden[1].id)}</select></div>
       </div>
-      <p class="pequeno tenue">Sale del cuestionario Hexad; el docente lo puede corregir con lo que observa.</p>
+      <p class="pequeno tenue">${{ cuestionario: `Sale del cuestionario Hexad que ha respondido el alumno${a.hexadFecha ? ` el ${fechaCorta(a.hexadFecha)}` : ''}.`, docente: 'Lo has anotado tú.', provisional: 'Provisional: falta el cuestionario.' }[a.hexadOrigen] || 'Sale del cuestionario Hexad.'} Se puede corregir con lo que observas.</p>
+      <details class="desplegable" data-clave="ficha-hexad"><summary>Anotar las medias del cuestionario (de 1 a 7)</summary>
+        <div class="rejilla-3">${TIPOS_HEXAD.map((t) => `<div class="campo"><label for="hx-${t.id}">${esc(t.nombre)}</label><input id="hx-${t.id}" type="number" min="1" max="7" step="0.25" inputmode="decimal" value="${a.hexad?.[t.id] ?? ''}" data-cambio="alumno-hexad-valor" data-tipo="${t.id}" data-codigo="${esc(a.codigo)}" data-repintar></div>`).join('')}</div>
+        <p class="pequeno tenue">Para cuando el cuestionario se pasa en papel o en un formulario del centro: la media de las cuatro frases de cada tipo.</p></details>
     </section>
     <section class="tarjeta pila"><span class="etiqueta etiqueta--teal">Tiempo de estudio</span>
       <table class="tabla tabla--compacta"><thead><tr><th scope="col"></th><th scope="col" class="num">Del curso</th><th scope="col" class="num">Solo para ${esc(a.codigo)}</th></tr></thead>
@@ -159,7 +162,7 @@ export function vistaFichaAlumno(ctx) {
     titulo: a.codigo,
     sub: `${esc(nombreCursoCorto(c.curso))} · ${a.edad} años · ${esc(tipos)}${a.demo ? ' · ficticio' : ''}`,
     volver: { href: '#/docente/grupo', texto: 'Grupo' },
-    derecha: `<a class="boton boton--secundario boton--teal-borde" href="#/docente/misiones/${esc(a.codigo)}">Pactar la misión</a>`,
+    derecha: `${ctx.estado.modo === 'real' ? `<a class="boton boton--teal" href="#/docente/respuesta/${esc(a.codigo)}">Respuesta para el alumno</a>` : ''}<a class="boton boton--secundario boton--teal-borde" href="#/docente/misiones/${esc(a.codigo)}">Pactar la misión</a>`,
   })}
     ${pestanas(SECCIONES.map(([id, texto]) => [`#/docente/alumno/${esc(a.codigo)}/${id}`, texto, id]), seccion, { etiqueta: 'Secciones de la ficha' })}
     ${cuerpo}`;

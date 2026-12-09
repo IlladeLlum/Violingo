@@ -120,6 +120,15 @@ test('racha: el comodín se gasta solo si salva la racha', () => {
   assert.deepEqual(nada.nuevosProtegidos, []);
 });
 
+test('racha: el comodín cubre el hueco reciente y el descanso, el anterior de la misma semana', () => {
+  // Semana del 5 al 11: no estudia el jueves 8 ni el sábado 10. El domingo, el descanso se iba al sábado.
+  const dias = new Set(['2026-10-05', '2026-10-06', '2026-10-07', '2026-10-09', '2026-10-11']);
+  assert.equal(calcularRacha({ diasEstudio: dias, hoy: '2026-10-11', p }).dias, 2);
+  const con = calcularRacha({ diasEstudio: dias, hoy: '2026-10-11', p, comodinesDisponibles: 1 });
+  assert.equal(con.dias, 5);
+  assert.deepEqual(con.nuevosProtegidos, ['2026-10-10']);
+});
+
 test('trimestre, colofonia e insignias automáticas', () => {
   const sesiones = [];
   for (let i = 0; i < 28; i++) {

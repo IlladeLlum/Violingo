@@ -7,6 +7,7 @@ import { NIVELES_LIGA } from '../../data/liga.js';
 import { nombreTipo, tiposInicio } from '../../data/hexad.js';
 import { revisarCurso } from '../../estado.js';
 import { cabeceraDocente } from './comun.js';
+import { LETRAS_HEXAD } from '../prueba.js';
 
 export const ELEMENTOS = [
   ['identificacion', 'Identificación'], ['franja', 'Franja de edad'], ['calendario', 'Calendario'], ['uds', 'Unidades didácticas'],
@@ -321,7 +322,29 @@ function formAlumnado(ctx, curso) {
       <div class="campo"><label for="nuevo-codigo">Código</label><input id="nuevo-codigo" type="text" placeholder="${esc(`${curso.identificacion?.curso || ''}${curso.identificacion?.ensenanza || ''}07`)}" maxlength="12"></div>
       <div class="campo"><label for="nuevo-edad">Edad</label><input id="nuevo-edad" type="number" min="6" max="25" value="14"></div>
       <div class="campo"><span class="etiqueta">&nbsp;</span><button type="button" class="boton boton--teal" data-accion="alumno-anadir" data-curso="${esc(curso.id)}">Dar de alta</button></div>
-    </div>`;
+    </div>
+    ${formHexad(curso)}`;
+}
+
+// Cuestionario Hexad opcional: Violingo no trae las frases; el docente las copia de la versión que use.
+function formHexad(curso) {
+  const hx = curso.cuestionarioHexad;
+  const intro = `<h3 class="subtitulo">Cuestionario Hexad (opcional)</h3>
+    <p class="pequeno tenue">Violingo no incluye las frases de la escala Hexad, porque es un instrumento publicado. Si puedes usarlo, cópialas aquí de la versión que uses y el alumno lo responderá en su dispositivo. Si no, pásalo en papel o en un formulario del centro y anota las medias en su ficha.</p>`;
+  if (!hx?.items?.length) {
+    return `${intro}<button type="button" class="boton boton--secundario boton--teal-borde" data-accion="hexad-preparar" data-curso="${esc(curso.id)}">Preparar las 24 frases</button>`;
+  }
+  const llenas = hx.items.filter((it) => (it.texto || '').trim()).length;
+  const grupos = Object.entries(LETRAS_HEXAD).map(([letra, tipo]) => {
+    const items = hx.items.map((it, i) => ({ ...it, i })).filter((it) => it.id.startsWith(letra));
+    const n = items.filter((it) => (it.texto || '').trim()).length;
+    return `<details class="desplegable desplegable--item" data-clave="hexad-${letra}"><summary><b>${esc(nombreTipo(tipo))}</b> <span class="tenue pequeno">· ${letra} · ${n} de ${items.length}</span></summary>
+      ${items.map((it) => campoTexto(curso, `cuestionarioHexad.items.${it.i}.texto`, `Frase ${it.id}`, it.texto)).join('')}</details>`;
+  }).join('');
+  return `${intro}
+    ${campoTexto(curso, 'cuestionarioHexad.fuente', 'Fuente: versión y referencia', hx.fuente, { ayuda: 'Aparece al pie del cuestionario.' })}
+    <p class="pequeno">${llenas} de ${hx.items.length} frases. El alumno puede responderlo cuando estén las ${hx.items.length}; se le presentan en un orden aleatorio, sin agrupar por tipo.</p>
+    ${grupos}`;
 }
 
 function formJSON(curso, elemento) {

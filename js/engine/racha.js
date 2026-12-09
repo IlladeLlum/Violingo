@@ -8,7 +8,7 @@ import { diaEnPausa } from './calendario.js';
 // comodinesDisponibles: se gastan solos en un hueco reciente (ayer o anteayer) si así se salva la racha.
 export function calcularRacha({ diasEstudio, hoy, p, pausas = [], protegidos = [], comodinesDisponibles = 0 }) {
   const protegidosSet = new Set(protegidos);
-  const descansos = new Map(); // lunes de la semana → días de descanso usados
+  const descansos = new Map(); // lunes de la semana → días de descanso usados (lista)
   const nuevosProtegidos = [];
   let pendientes = [];
   let disponibles = comodinesDisponibles;
@@ -30,9 +30,9 @@ export function calcularRacha({ diasEstudio, hoy, p, pausas = [], protegidos = [
     }
     if (protegidosSet.has(d)) continue;
     const lunes = lunesDe(d);
-    const usados = descansos.get(lunes) || 0;
-    if (usados < p.racha.descansosSemana) {
-      descansos.set(lunes, usados + 1);
+    const usados = descansos.get(lunes) || [];
+    if (usados.length < p.racha.descansosSemana) {
+      descansos.set(lunes, [...usados, d]);
       continue;
     }
     if (disponibles > 0 && d >= sumarDias(hoy, -2)) {
@@ -40,8 +40,16 @@ export function calcularRacha({ diasEstudio, hoy, p, pausas = [], protegidos = [
       pendientes.push(d);
       continue;
     }
+    // Si el descanso de esta semana lo ha ocupado un hueco reciente, el comodín cubre ese hueco y el descanso, este.
+    const reciente = usados.find((x) => x >= sumarDias(hoy, -2));
+    if (disponibles > 0 && reciente) {
+      disponibles--;
+      pendientes.push(reciente);
+      descansos.set(lunes, [...usados.filter((x) => x !== reciente), d]);
+      continue;
+    }
     break;
   }
-  const descansoUsadoEstaSemana = (descansos.get(lunesDe(hoy)) || 0) >= p.racha.descansosSemana;
+  const descansoUsadoEstaSemana = (descansos.get(lunesDe(hoy)) || []).length >= p.racha.descansosSemana;
   return { dias, inicio, nuevosProtegidos, descansoUsadoEstaSemana };
 }

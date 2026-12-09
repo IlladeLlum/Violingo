@@ -117,7 +117,7 @@ function fichaDelGrupo(app, alumno, hoy) {
   if (pendientes.length) mision = { id: 'valorar', texto: 'Por valorar' };
   else if (registro.validada) mision = { id: registro.estado, texto: ESTADOS_MISION[registro.estado] || 'Validada' };
   else mision = { id: 'curso', texto: 'En curso' };
-  const alertas = alertasRecientes({ curso, alumno, p, hoy });
+  const alertas = alertasRecientes({ curso, alumno, p, hoy, remoto: app.estado.modo === 'real' && app.estado.dispositivo === 'docente' });
   return { alumno, curso, p, semana, trimestre, registro, resumen, resumenT, pendientes, mision, alertas, tipos: tiposInicio(alumno.hexad) };
 }
 

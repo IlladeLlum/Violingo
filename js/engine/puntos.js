@@ -43,12 +43,13 @@ export function resumenTrimestre({ curso, alumno, p, hoy, trimestreId }) {
   const semanas = semanasDeTrimestre(t).map((s) => {
     const enPausa = semanaEnPausa(s, pausas);
     const empezada = s.inicio <= hoy;
+    const antesAlta = !!alumno.alta && s.fin < alumno.alta; // prueba real: semanas anteriores al alta
     const resumen = resumenSemana(alumno.sesiones || [], s, p, pausas);
     const xp = empezada ? xpSemana({ registroSemana: alumno.semanas?.[s.clave], resumen, p, enPausa }) : null;
-    return { ...s, enPausa, empezada, terminada: s.fin < hoy, actual: s.inicio <= hoy && hoy <= s.fin, resumen, xp };
+    return { ...s, enPausa, antesAlta, empezada, terminada: s.fin < hoy, actual: s.inicio <= hoy && hoy <= s.fin, resumen, xp };
   });
-  const semanasActivas = semanas.filter((s) => !s.enPausa).length;
-  const umbrales = umbralesRango(semanasActivas, p);
+  const semanasActivas = semanas.filter((s) => !s.enPausa && !s.antesAlta).length;
+  const umbrales = umbralesRango(Math.max(semanasActivas, 1), p);
   const xpTotal = semanas.reduce((t2, s) => t2 + (s.xp?.total || 0), 0);
   return { trimestre: t, semanas, semanasActivas, umbrales, xpTotal, ...rangoDe(xpTotal, umbrales) };
 }

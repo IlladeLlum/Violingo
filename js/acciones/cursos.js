@@ -255,7 +255,7 @@ export function accionesCursos(api) {
       const curso = app.cursos[el.dataset.curso];
       const codigo = (document.getElementById('nuevo-codigo')?.value || '').trim().toUpperCase();
       const edad = Number(document.getElementById('nuevo-edad')?.value || 14);
-      if (!/^[A-Z0-9-]{2,12}$/.test(codigo)) {
+      if (!/^[A-Z0-9]{2,12}$/.test(codigo)) {
         api.aviso('El código tiene de 2 a 12 letras o números, sin espacios. Nunca el nombre del alumno.');
         return false;
       }
@@ -268,6 +268,7 @@ export function accionesCursos(api) {
         return false;
       }
       app.estado.alumnos[codigo] = crearAlumno(curso, { codigo, edad });
+      if (app.estado.modo === 'real') app.estado.alumnos[codigo].alta = hoy();
       curso.alumnado = [...(curso.alumnado || []).filter((x) => x.codigo !== codigo), { codigo, edad }];
       guardarYa(curso);
       api.aviso(`Alta de <b>${esc(codigo)}</b>. Empieza sin historial.`);
@@ -314,6 +315,7 @@ export function accionesCursos(api) {
       app.ui.param = { ...app.ui.param, borrador: null };
     },
     'param-descartar'() { app.ui.param = { ...app.ui.param, borrador: null }; },
+    'sim-restablecer'() { app.ui.param = { ...app.ui.param, simulador: { trimestre: app.ui.param?.simulador?.trimestre } }; },
     'param-restablecer'(el) {
       const est = estadoParametros(api.contextoDocente());
       if (!el.dataset.confirmado) {
@@ -406,6 +408,15 @@ export function accionesCursos(api) {
       if (tipo === 'input') return false;
     },
     'param-curso'(el) { app.ui.param = { curso: el.value, alcance: 'curso', borrador: null }; },
+    'sim-campo'(el, tipo) {
+      if (tipo === 'input') return false;
+      const sim = { ...(app.ui.param?.simulador || {}) };
+      const campo = el.dataset.campo;
+      if (campo === 'retos') sim.retos = el.checked;
+      else if (campo === 'trimestre' || campo === 'misiones') sim[campo] = el.value;
+      else if (el.value !== '' && Number.isFinite(Number(el.value))) sim[campo] = Number(el.value);
+      app.ui.param = { ...(app.ui.param || {}), simulador: sim };
+    },
     'param-alcance'(el) { app.ui.param = { ...app.ui.param, alcance: el.value, borrador: null }; },
   };
 

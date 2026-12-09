@@ -34,7 +34,8 @@ export function accionesFamilia(api) {
           });
         }
         api.app.ui.pausa = {};
-        api.aviso(`Modo pausa activado del <b>${fechaCorta(b.desde)}</b> al <b>${fechaCorta(b.hasta)}</b>.${por === 'familia' ? ' El docente ha recibido un aviso.' : ''}`);
+        const avisoDocente = api.app.estado.modo === 'real' ? ' El docente lo verá en el próximo resumen semanal.' : ' El docente ha recibido un aviso.';
+        api.aviso(`Modo pausa activado del <b>${fechaCorta(b.desde)}</b> al <b>${fechaCorta(b.hasta)}</b>.${por === 'familia' ? avisoDocente : ''}`);
       },
       'pausa-terminar'(el) {
         const a = alumnoDe(el.dataset.codigo);

@@ -18,7 +18,9 @@ export function navDocente(ctx, activa) {
       const n = cuenta(clave);
       return `<a href="#/docente/${id}" ${activa === id ? 'aria-current="page"' : ''}>${texto}${n ? ` <span class="contador" aria-label="${n} pendientes">${n}</span>` : ''}</a>`;
     }).join('')}</div>
-    <a class="docente__salir" href="#/alumno/inicio">Ir a la vista del alumno</a>
+    ${ctx.estado.modo === 'real'
+      ? '<span class="docente__modo">Prueba real<br>Dispositivo del docente</span>'
+      : '<a class="docente__salir" href="#/alumno/inicio">Ir a la vista del alumno</a>'}
   </nav>`;
 }
 

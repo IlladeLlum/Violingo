@@ -28,9 +28,12 @@ import { vistaFichaAlumno } from './views/docente/ficha.js';
 import { vistaTemporadasDocente } from './views/docente/temporadas.js';
 import { vistaCursos } from './views/docente/cursos.js';
 import { vistaParametros } from './views/docente/parametros.js';
+import { montarSimulador } from './views/docente/simulador.js';
 import { accionesDocente } from './acciones/docente.js';
 import { accionesFamilia } from './acciones/familia.js';
 import { accionesCursos } from './acciones/cursos.js';
+import { accionesPrueba } from './acciones/prueba.js';
+import { vistaPrueba, vistaEnviar, vistaRespuesta, vistaHexad, montarCodigo } from './views/prueba.js';
 import { empezarGrabacion, pararGrabacion, guardarGrabacion, leerGrabacion } from './grabadora.js';
 
 const VISTAS = {
@@ -45,6 +48,8 @@ const VISTAS = {
     temporada: { render: vistaTemporada, nav: 'inicio', titulo: 'Temporada' },
     itinerario: { render: vistaItinerario, nav: 'inicio', titulo: 'Itinerario' },
     ajustes: { render: vistaAjustes, nav: 'inicio', titulo: 'Ajustes' },
+    enviar: { render: vistaEnviar, montar: montarCodigo, nav: 'mision', titulo: 'Resumen para tu docente' },
+    hexad: { render: vistaHexad, nav: 'inicio', titulo: 'Tu tipo de jugador' },
   },
   familia: {
     resumen: { render: vistaResumenFamilia, montar: montarResumenFamilia, titulo: 'Resumen para la familia' },
@@ -59,9 +64,13 @@ const VISTAS = {
     temporadas: { render: vistaTemporadasDocente, titulo: 'Temporadas y retos' },
     programacion: { render: vistaProgramacion, montar: montarProgramacion, titulo: 'Programación' },
     cursos: { render: vistaCursos, titulo: 'Cursos' },
-    parametros: { render: vistaParametros, titulo: 'Parámetros' },
+    parametros: { render: vistaParametros, montar: montarSimulador, titulo: 'Parámetros' },
     datos: { render: vistaDatos, titulo: 'Datos' },
     alumno: { render: vistaFichaAlumno, titulo: 'Ficha del alumno', nav: 'grupo' },
+    respuesta: { render: vistaRespuesta, montar: montarCodigo, titulo: 'Respuesta para el alumno', nav: 'datos' },
+  },
+  prueba: {
+    inicio: { render: vistaPrueba, titulo: 'Prueba real' },
   },
 };
 
@@ -82,6 +91,18 @@ function alumno() {
 
 function guardar() {
   guardarEstado(app.estado);
+}
+
+// Prueba real: cada dispositivo es del alumno (con su familia) o del docente.
+function esDispositivoDocente() {
+  return app.estado?.modo === 'real' && app.estado.dispositivo === 'docente';
+}
+
+function redireccion(r) {
+  if (app.estado.modo !== 'real') return null;
+  if (app.estado.dispositivo === 'docente' && (r.perfil === 'alumno' || r.perfil === 'familia')) return '#/docente/grupo';
+  if (app.estado.dispositivo !== 'docente' && r.perfil === 'docente') return '#/alumno/inicio';
+  return null;
 }
 
 function ruta() {
@@ -165,9 +186,9 @@ function mantenimiento({ silencioso = false, logros = true } = {}) {
     a.activa = activa;
     if (cerrada) a.sesiones.push(cerrada);
   }
-  // Comodines: se gastan solos si salvan la racha.
+  // Comodines: se gastan solos si salvan la racha (en el dispositivo del alumno; el docente los recibe con el resumen).
   const stock = a.comodines?.stock || 0;
-  if (stock > 0) {
+  if (stock > 0 && !esDispositivoDocente()) {
     const ctx = construirContexto(app, ruta());
     const r = calcularRacha({
       diasEstudio: diasDeEstudio(a.sesiones, ctx.p, a.pausas), hoy: ctx.hoy, p: ctx.p, pausas: a.pausas,
@@ -186,6 +207,7 @@ function mantenimiento({ silencioso = false, logros = true } = {}) {
 // Las celebraciones son para el alumno: lo que consiga mientras se usan las vistas de la familia o del docente
 // se celebra cuando vuelva a su vista. La primera revisión de cada alumno marca lo que ya tenía, sin celebrarlo.
 function revisarLogros({ silencioso = false } = {}) {
+  if (esDispositivoDocente()) return;
   const a = alumno();
   a.vistas = a.vistas || { insignias: [] };
   a.vistas.rangos = a.vistas.rangos || {};
@@ -244,6 +266,11 @@ function barraDemo(ctx, r) {
 
 function pintar() {
   const r = ruta();
+  const destino = redireccion(r);
+  if (destino) {
+    location.replace(destino);
+    return;
+  }
   const ctxAlumno = construirContexto(app, r);
   const vista = VISTAS[r.perfil][r.pantalla];
   const demo = document.getElementById('demo');
@@ -260,10 +287,22 @@ function pintar() {
     raiz.className = r.perfil === 'familia' ? 'app app--familia' : 'app';
     raiz.classList.toggle('modo-estudio', r.perfil === 'alumno' && ctx.modoEstudio);
     const contenido = r.perfil === 'familia' ? `${cabeceraFamilia(ctx, r)}${vista.render(ctx)}` : vista.render(ctx);
-    raiz.innerHTML = `<main class="app__contenido" id="contenido" tabindex="-1">${contenido}</main>${navAlumno(r.perfil === 'alumno' ? vista.nav : null, { taller: ctx.tallerVisible })}`;
+    const nav = r.perfil === 'prueba' ? '' : navAlumno(r.perfil === 'alumno' ? vista.nav : null, { taller: ctx.tallerVisible });
+    raiz.innerHTML = `<main class="app__contenido" id="contenido" tabindex="-1">${contenido}</main>${nav}`;
   }
   document.title = `Violingo · ${vista.titulo}`;
   vista.montar?.(ctx, raiz);
+  marcarDesplazables(raiz);
+}
+
+// Las tablas anchas se desplazan en horizontal: si no tienen nada enfocable, se pueden enfocar para moverlas con el teclado.
+function marcarDesplazables(raiz) {
+  for (const el of raiz.querySelectorAll('.tabla-scroll')) {
+    if (el.scrollWidth <= el.clientWidth + 1 || el.querySelector('a, button, input, select, textarea, [tabindex]')) continue;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', el.querySelector('caption')?.textContent.trim() || 'Tabla: desplázate para ver todas las columnas');
+  }
 }
 
 // Repinta sin perder la posición, el foco ni los desplegables abiertos (los que tienen data-clave).
@@ -385,6 +424,11 @@ const ACCIONES = {
     r.enviada = true;
     r.enviadaEn = ahoraDe(app.estado).toISOString();
     r.mision = ctx.mision?.id;
+    if (app.estado.modo === 'real') {
+      aviso('Misión lista. Ahora envía el resumen a tu docente: copia el código o descarga el archivo.', { ms: 8000 });
+      location.hash = `#/alumno/enviar/${ctx.semana?.clave || ''}`;
+      return;
+    }
     aviso('Misión enviada a tu docente. Los puntos llegan cuando la valide.');
   },
   'demo-validar'() {
@@ -482,7 +526,10 @@ const ACCIONES = {
     return false;
   },
   'borrar-datos'() {
-    dialogo(`<h2>¿Borrar los datos?</h2><p class="tenue">Se borran el progreso y los cursos cargados en este navegador. La demostración vuelve a empezar.</p>
+    const texto = app.estado.modo === 'real'
+      ? 'Se borran todo lo registrado en la prueba real y los cursos cargados en este navegador. Descarga antes una copia de seguridad si la vas a necesitar.'
+      : 'Se borran el progreso y los cursos cargados en este navegador. La demostración vuelve a empezar.';
+    dialogo(`<h2>¿Borrar los datos?</h2><p class="tenue">${texto}</p>
       <div class="botones"><button type="button" class="boton boton--secundario" data-accion="cerrar-dialogo">Cancelar</button><button type="button" class="boton boton--ambar" data-accion="confirmar-borrado">Borrar</button></div>`);
     return false;
   },
@@ -560,6 +607,15 @@ async function cargarArchivoCurso(archivo) {
   }
   if (!guardarCurso(curso)) aviso('No se ha podido guardar el curso en este navegador.');
   app.cursos[curso.id] = curso;
+  app.ui.prueba = { ...(app.ui.prueba || {}), curso: curso.id };
+  if (app.estado.modo === 'real') {
+    const usado = Object.values(app.estado.alumnos).some((a) => a.curso === curso.id);
+    const actual = app.cursos[app.estado.alumnos[app.estado.alumnoActivo]?.curso];
+    aviso(usado
+      ? `Curso «${esc(curso.nombre || curso.id)}» actualizado.`
+      : `Se ha guardado «${esc(curso.nombre || curso.id)}», pero la prueba sigue con «${esc(actual?.nombre || '')}»: no es el mismo archivo de curso.`, { ms: 8000 });
+    return true;
+  }
   prepararEstado(app.estado, { [curso.id]: curso });
   const codigo = codigoPrincipal(curso);
   if (app.estado.alumnos[codigo]) app.estado.alumnoActivo = codigo;
@@ -633,7 +689,7 @@ const api = {
   ahora: () => ahoraDe(app.estado),
   repintar: () => repintarConservandoScroll(),
 };
-for (const modulo of [accionesFamilia(api), accionesDocente(api), accionesCursos(api)]) {
+for (const modulo of [accionesFamilia(api), accionesDocente(api), accionesCursos(api), accionesPrueba(api)]) {
   Object.assign(ACCIONES, modulo.acciones);
   Object.assign(CAMBIOS, modulo.cambios);
 }
@@ -756,6 +812,29 @@ function tic() {
 
 // ---------- Arranque ----------
 
+// Prueba real sin su archivo de curso (por ejemplo, tras borrar los datos del sitio): no se toca nada hasta recuperarlo.
+function pintarFaltaCurso() {
+  const id = app.estado.prueba?.curso || app.estado.alumnos?.[app.estado.alumnoActivo]?.curso || '';
+  document.getElementById('app').innerHTML = `<main class="app__contenido" id="contenido">
+    <header class="cabecera"><div><div class="cabecera__sub">Prueba real</div><h1>Falta el archivo del curso</h1></div></header>
+    <section class="tarjeta pila"><p>La prueba real de este dispositivo usa el curso <b>${esc(id)}</b>, que no está cargado en este navegador. Los datos de la prueba siguen aquí: no se ha borrado nada.</p>
+      <div class="campo"><label for="recuperar-curso">Carga el archivo del curso</label><input id="recuperar-curso" type="file" accept="application/json,.json"></div></section></main>`;
+  document.getElementById('recuperar-curso').addEventListener('change', async (e) => {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+    try {
+      const curso = JSON.parse(await archivo.text());
+      const errores = validarCurso(curso);
+      if (errores.length) throw new Error(errores.join(' '));
+      if (curso.id !== id) throw new Error(`Este archivo es de otro curso («${curso.id}»).`);
+      if (!guardarCurso(curso)) throw new Error('No se ha podido guardar el curso en este navegador.');
+      location.reload();
+    } catch (err) {
+      aviso(esc(err.message || 'El archivo no es un JSON válido.'));
+    }
+  });
+}
+
 async function arrancar() {
   document.body.insertAdjacentHTML('afterbegin', defsIconos());
   let ejemplo;
@@ -767,6 +846,10 @@ async function arrancar() {
   }
   app.cursos = { [ejemplo.id]: ejemplo, ...cursosGuardados() };
   app.estado = cargarEstado();
+  if (app.estado?.modo === 'real' && !app.cursos[app.estado.alumnos?.[app.estado.alumnoActivo]?.curso]) {
+    pintarFaltaCurso();
+    return;
+  }
   if (!app.estado || !app.cursos[app.estado.alumnos?.[app.estado.alumnoActivo]?.curso]) {
     app.estado = crearEstadoDemo(Object.values(app.cursos));
     mantenimiento({ silencioso: true });

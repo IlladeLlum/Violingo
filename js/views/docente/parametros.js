@@ -6,8 +6,9 @@ import { resumenTrimestre, umbralesRango } from '../../engine/puntos.js';
 import { trimestreDe } from '../../engine/calendario.js';
 import { decimal } from '../../engine/texto.js';
 import { cabeceraDocente, pestanas } from './comun.js';
+import { vistaSimulador } from './simulador.js';
 
-export const PESTANAS_PARAM = [['puntos', 'Puntos y rangos'], ['tiempo', 'Tiempo'], ['taller', 'Taller'], ['insignias', 'Insignias'], ['alertas', 'Alertas']];
+export const PESTANAS_PARAM = [['puntos', 'Puntos y rangos'], ['tiempo', 'Tiempo'], ['taller', 'Taller'], ['insignias', 'Insignias'], ['alertas', 'Alertas'], ['simulador', 'Simulador']];
 
 const CAMPOS = {
   puntos: [
@@ -152,7 +153,8 @@ export function vistaParametros(ctx) {
   const errores = erroresParametros(est.p);
   const cursos = Object.values(ctx.cursos);
   const deshabilitado = (def) => soloTiempo && !def.alumno;
-  const campos = CAMPOS[pestana].map((d) => campo(est, d, deshabilitado(d))).join('');
+  const simulador = pestana === 'simulador';
+  const campos = simulador ? '' : CAMPOS[pestana].map((d) => campo(est, d, deshabilitado(d))).join('');
   return `${cabeceraDocente({ titulo: 'Parámetros', sub: 'Los valores del TFM vienen por defecto. Los marcados como «nuevo» son propuestas del prototipo.' })}
     <div class="fila fila--envuelve param-alcance">
       <div class="campo campo--linea"><label for="param-curso">Curso</label><select id="param-curso" data-cambio="param-curso">${cursos.map((c) => `<option value="${esc(c.id)}" ${c.id === est.curso.id ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('')}</select></div>
@@ -161,13 +163,13 @@ export function vistaParametros(ctx) {
         ${est.alumnos.map((a) => `<option value="${esc(a.codigo)}" ${est.alumno?.codigo === a.codigo ? 'selected' : ''}>Solo ${esc(a.codigo)}</option>`).join('')}</select></div>
     </div>
     ${pestanas(PESTANAS_PARAM.map(([id, texto]) => [`#/docente/parametros/${id}`, texto, id]), pestana, { etiqueta: 'Grupos de parámetros' })}
-    ${soloTiempo && pestana !== 'tiempo' ? `<p class="tarjeta tarjeta--aviso pequeno">Para un alumno concreto solo se ajusta el tiempo. Elige «Todo el curso» para cambiar el resto, o ve a <a href="#/docente/parametros/tiempo">Tiempo</a>.</p>` : ''}
-    <section class="tarjeta">
+    ${soloTiempo && pestana !== 'tiempo' && !simulador ? `<p class="tarjeta tarjeta--aviso pequeno">Para un alumno concreto solo se ajusta el tiempo. Elige «Todo el curso» para cambiar el resto, o ve a <a href="#/docente/parametros/tiempo">Tiempo</a>.</p>` : ''}
+    ${simulador ? vistaSimulador(est, ctx) : `<section class="tarjeta">
       <div class="params">${campos}</div>
       ${pestana === 'puntos' ? tablaRangos(est, soloTiempo) : ''}
       ${pestana === 'tiempo' ? `<p class="pequeno tenue">${est.alumno ? `Solo para ${esc(est.alumno.codigo)}: si dejas un valor como el del curso, se usa el del curso.` : `Franja ${esc(est.p.franja.nombre)}. En enseñanzas profesionales, el umbral y el tope salen del curso (${est.curso.identificacion?.curso || '—'}.º).`}</p>` : ''}
       ${pestana === 'puntos' && est.p.evaluacion?.equivalencia10 ? `<p class="pequeno tenue">Equivalencia: media global de 1 a 4 × 2,5. Por ejemplo, una media de 3 equivale a ${decimal(7.5)}. El alumno nunca la ve.</p>` : ''}
-    </section>
+    </section>`}
     ${errores.length ? `<div class="tarjeta tarjeta--aviso pequeno"><b>Revisa antes de guardar</b><ul>${errores.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <div class="botones botones--fin">
       <button type="button" class="boton boton--claro" data-accion="param-restablecer">${est.alumno ? `Usar los valores del curso para ${esc(est.alumno.codigo)}` : 'Volver a los valores del TFM'}</button>

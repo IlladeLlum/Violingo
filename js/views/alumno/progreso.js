@@ -21,7 +21,7 @@ function tarjetaRango(ctx) {
 }
 
 function tarjetaSemanas(ctx) {
-  const semanas = ctx.resumenT.semanas.filter((s) => s.empezada);
+  const semanas = ctx.resumenT.semanas.filter((s) => s.empezada && !s.antesAlta);
   const barras = semanas.map((s) => {
     const h = s.enPausa ? 4 : Math.max(4, Math.round(((s.xp?.total || 0) / 100) * 64));
     return `<div class="pila" style="flex:1;gap:4px;align-items:center;min-width:0">
